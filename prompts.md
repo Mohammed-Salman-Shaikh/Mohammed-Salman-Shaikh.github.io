@@ -36,6 +36,6 @@ resume.md as the first thing a recruiter reads. Keep the same files and rules.
 ## Prompt P5: Ship it
 Create a git repository in this folder if there is none.
 Commit everything with the message "feat: portfolio from resume".
-If the GitHub CLI (gh) is installed and logged in: create a PUBLIC repo named portfolio
-and push. If not, stop and tell me to use the upload method in README.md.
+If the GitHub CLI (gh) is installed and logged in: create a PUBLIC repo named Mohammed-Salman-Shaikh.github.io
+and push. If not, stop and tell me to create the repo on github.com and upload the files with Add file, Upload files.
 Show me each command before you run it.
