@@ -13,7 +13,7 @@ Java Backend Developer, 2+ years, Java + Spring Boot, Capgemini, Bangalore
 - Portfolio: https://Mohammed-Salman-Shaikh.github.io/
 
 ## About
-Java Backend Developer with 2+ years of experience building server-side applications with Core Java (OOP), Spring Boot, Hibernate/JPA and RESTful APIs, working with MySQL and MongoDB. Experienced in JUnit testing, Git, Maven, and Jenkins CI/CD with Microsoft Azure deployments, working with cross-functional teams for a multinational client. Adobe Certified AEM Professional.
+Java Backend Developer with 2+ years of experience building server-side applications with Core Java (OOP), Spring Boot, Hibernate/JPA and RESTful APIs, working with MySQL and MongoDB. Experienced in JUnit testing, Git, Maven and Jenkins CI/CD with Microsoft Azure deployments, collaborating with cross-functional teams for a multinational client. Adobe Certified AEM Professional.
 
 ## Experience
 ### Software Engineer, Capgemini, June 2024 to Present (Bangalore, India)
@@ -27,7 +27,7 @@ Java Backend Developer with 2+ years of experience building server-side applicat
 - Implemented role-based access control and security policies, managing user permissions in line with best practices.
 
 ## Projects
-### ChatIQ: AI Chat Application (Nov 2023)
+### ChatIQ: AI Chat Application (November 2023)
 - Full-stack AI chatbot built on the MERN stack (MongoDB, Express, React, Node.js), integrating the OpenAI API for real-time conversational responses.
 - Secure JWT-based authentication with persistent HTTP-cookie sessions.
 - MongoDB schema and backend APIs to store and manage user chat history, with user-controlled deletion.
@@ -45,7 +45,7 @@ Java Backend Developer with 2+ years of experience building server-side applicat
 - Java & CS Fundamentals: Object-Oriented Design (OOP), Collections, Exception Handling, Data Structures, Algorithms
 
 ## Education
-- Bachelor of Technology, Computer Engineering, Presidency University, Bangalore, Aug 2019 to June 2023
+- Bachelor of Technology, Computer Engineering, Presidency University, Bangalore, August 2019 to June 2023
 
 ## Certifications / Achievements
 - Adobe Certified Professional: Adobe Experience Manager (AEM): https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a

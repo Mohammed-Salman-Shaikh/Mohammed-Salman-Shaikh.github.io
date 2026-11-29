@@ -33,7 +33,7 @@ Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
   Spring Boot for Atlas Copco's global website (including its other brands), RESTful APIs with Sling servlets and
   OSGi services, an automated job-expiry feature, and an event-driven asset-publish
   notification system, deployed on Microsoft Azure with Maven/Jenkins CI/CD.
-- **ChatIQ, AI chat application** (Nov 2023): full-stack MERN chatbot using the OpenAI API,
+- **ChatIQ, AI chat application** (November 2023): full-stack MERN chatbot using the OpenAI API,
   with JWT authentication and persistent chat history.
 
 ## About this site
