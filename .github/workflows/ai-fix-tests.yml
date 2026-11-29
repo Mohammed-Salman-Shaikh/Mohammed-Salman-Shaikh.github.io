@@ -1,0 +1,198 @@
+# Fast checks for the static portfolio. Runs on every branch the n8n
+# AI Coding Agent pushes (ai-fix/...), on pull requests, and on demand.
+# No npm and no installs: it only uses the Python and Node that come
+# with the GitHub runner, so it is free and finishes in well under a minute.
+name: ai-fix-tests
+
+on:
+  push:
+    branches:
+      - 'ai-fix/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-fix-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Required files are present
+        run: |
+          for f in index.html style.css resume.md AGENTS.md; do
+            if [ ! -f "$f" ]; then echo "::error file=$f::Missing required file $f"; exit 1; fi
+          done
+          echo "All required files present."
+
+      - name: HTML structure, ids, internal links and content rules
+        shell: python
+        run: |
+          import json, os, re, sys
+          from html.parser import HTMLParser
+
+          errors = []
+          def err(file, msg, line=None):
+              loc = f"file={file}" + (f",line={line}" if line else "")
+              print(f"::error {loc}::{msg}")
+              errors.append(msg)
+
+          VOID = {"area","base","br","col","embed","hr","img","input","link",
+                  "meta","param","source","track","wbr"}
+          # Tags HTML lets you leave open; not treated as errors.
+          OPTIONAL_CLOSE = {"li","p","dt","dd","option","tr","td","th",
+                            "thead","tbody","tfoot","colgroup","rt","rp"}
+
+          class Checker(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.stack, self.ids, self.refs = [], {}, []
+                  self.scripts, self.in_script, self.buf = [], None, []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  line = self.getpos()[0]
+                  if "id" in a:
+                      if a["id"] in self.ids:
+                          err("index.html", f'Duplicate id "{a["id"]}" (first on line {self.ids[a["id"]]})', line)
+                      else:
+                          self.ids[a["id"]] = line
+                  for attr in ("href", "src"):
+                      if a.get(attr):
+                          self.refs.append((attr, a[attr], line, tag, a))
+                  for attr in ("aria-controls", "aria-labelledby", "aria-describedby", "for"):
+                      if a.get(attr):
+                          for ref in a[attr].split():
+                              self.refs.append((attr, "#" + ref, line, tag, a))
+                  if tag == "script":
+                      self.in_script, self.buf = (a.get("type") or "", line, a.get("src")), []
+                  if tag not in VOID:
+                      self.stack.append((tag, line))
+              def handle_startendtag(self, tag, attrs):
+                  self.handle_starttag(tag, attrs)
+                  if tag not in VOID and self.stack and self.stack[-1][0] == tag:
+                      self.stack.pop()
+              def handle_endtag(self, tag):
+                  line = self.getpos()[0]
+                  if tag in VOID:
+                      return
+                  if tag == "script" and self.in_script:
+                      self.scripts.append((*self.in_script, "".join(self.buf)))
+                      self.in_script = None
+                  while self.stack and self.stack[-1][0] != tag and self.stack[-1][0] in OPTIONAL_CLOSE:
+                      self.stack.pop()
+                  if self.stack and self.stack[-1][0] == tag:
+                      self.stack.pop()
+                  else:
+                      open_tag = self.stack[-1] if self.stack else None
+                      err("index.html", f"Unexpected </{tag}>" + (f", <{open_tag[0]}> from line {open_tag[1]} is still open" if open_tag else ""), line)
+              def handle_data(self, data):
+                  if self.in_script:
+                      self.buf.append(data)
+
+          html = open("index.html", encoding="utf-8").read()
+          p = Checker()
+          p.feed(html); p.close()
+          for tag, line in p.stack:
+              if tag not in OPTIONAL_CLOSE:
+                  err("index.html", f"<{tag}> is never closed", line)
+
+          low = html.lower()
+          if not low.lstrip().startswith("<!doctype html"):
+              err("index.html", "Missing <!doctype html> at the top")
+          for tag in ("html", "head", "body", "title", "main"):
+              if f"<{tag}" not in low:
+                  err("index.html", f"Missing <{tag}> element")
+          if 'name="viewport"' not in low:
+              err("index.html", "Missing viewport meta tag (needed for mobile)")
+
+          # Internal links, local files and external assets
+          for attr, val, line, tag, a in p.refs:
+              if val.startswith("#"):
+                  target = val[1:]
+                  if target and target != "top" and target not in p.ids:
+                      err("index.html", f'{attr}="{val}" points to an id that does not exist', line)
+                  continue
+              if re.match(r"^(https?:)?//", val):
+                  if tag == "script" or (tag == "link" and "stylesheet" in (a.get("rel") or "")) or tag == "img":
+                      err("index.html", f"External asset not allowed by AGENTS.md: {val}", line)
+                  continue
+              if re.match(r"^(mailto:|tel:|data:|javascript:)", val):
+                  continue
+              path = val.split("#")[0].split("?")[0]
+              if path and not os.path.exists(path):
+                  err("index.html", f'{attr}="{val}" points to a file that is not in the repo', line)
+
+          # JSON-LD blocks must be valid JSON; save JS blocks for the Node step
+          os.makedirs("/tmp/inline-js", exist_ok=True)
+          n = 0
+          for typ, line, src, body in p.scripts:
+              if src:
+                  continue
+              if "json" in typ:
+                  try:
+                      json.loads(body)
+                  except ValueError as e:
+                      err("index.html", f"Invalid JSON in <script type={typ}>: {e}", line)
+              elif typ in ("", "text/javascript", "module"):
+                  n += 1
+                  # Pad with blank lines so Node reports the real index.html line
+                  ext = "mjs" if typ == "module" else "js"
+                  with open(f"/tmp/inline-js/script-{n}-line{line}.{ext}", "w", encoding="utf-8") as f:
+                      f.write("\n" * (line - 1) + body)
+          print(f"Found {len(p.ids)} ids, {len(p.refs)} links/refs, {n} inline JS blocks.")
+
+          # Content rules from AGENTS.md
+          for fname in ("index.html", "README.md", "resume.md", "style.css"):
+              if not os.path.exists(fname):
+                  continue
+              for i, text in enumerate(open(fname, encoding="utf-8"), 1):
+                  if "—" in text:
+                      err(fname, "Em dash found (AGENTS.md says never use it)", i)
+                  if fname == "index.html" and re.search(r"lorem ipsum|coming soon|add your project here", text, re.I):
+                      err(fname, "Placeholder text found", i)
+
+          # CSS: balanced braces and comments, no external imports
+          css = open("style.css", encoding="utf-8").read()
+          css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+          if "/*" in css_nc:
+              err("style.css", "Unclosed /* comment */")
+          if css_nc.count("{") != css_nc.count("}"):
+              err("style.css", f'Unbalanced braces: {css_nc.count("{")} "{{" vs {css_nc.count("}")} "}}"')
+          for m in re.finditer(r"@import\s+(url\()?['\"]?(https?:)?//", css_nc):
+              err("style.css", "External @import not allowed by AGENTS.md")
+
+          if errors:
+              print(f"\n{len(errors)} problem(s) found.")
+              sys.exit(1)
+          print("HTML, links, CSS and content rules all OK.")
+
+      - name: JavaScript syntax check
+        run: |
+          shopt -s nullglob
+          files=(/tmp/inline-js/* $(git ls-files '*.js' '*.mjs' '*.cjs'))
+          if [ ${#files[@]} -eq 0 ]; then echo "No JavaScript to check."; exit 0; fi
+          fail=0
+          for f in "${files[@]}"; do
+            if node --check "$f"; then echo "OK  $f"; else fail=1; fi
+          done
+          exit $fail
+
+      - name: Run tests if any exist
+        run: |
+          # Picks up files the agent may add, e.g. tests/foo.test.js or spec/bar.spec.mjs
+          mapfile -t tests < <(git ls-files | grep -E '(^|/)(tests?|spec|__tests__)/.*\.(m|c)?js$|\.(test|spec)\.(m|c)?js$' || true)
+          if [ ${#tests[@]} -eq 0 ]; then echo "No test files found, skipping."; exit 0; fi
+          echo "Running ${#tests[@]} test file(s) with the built-in Node test runner:"
+          printf '  %s\n' "${tests[@]}"
+          node --test "${tests[@]}"
