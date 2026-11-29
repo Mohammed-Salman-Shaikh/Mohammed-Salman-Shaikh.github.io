@@ -762,7 +762,7 @@ body.scrolled .topnav {
   .section-title { font-size: 14pt; border-bottom: .75pt solid var(--line); padding-bottom: 2pt; }
   .subhead { margin-top: 10pt; }
 
-  .panel, .skill-group {
+  .panel, .skill-group { 
     background: none !important; border: 0; box-shadow: none; padding: 0;
     -webkit-backdrop-filter: none; backdrop-filter: none;
     overflow: visible; break-inside: avoid;
