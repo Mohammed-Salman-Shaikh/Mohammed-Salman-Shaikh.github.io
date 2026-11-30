@@ -498,6 +498,18 @@ body.scrolled .topnav {
 .project-title { margin-bottom: 14px; }
 .project-title .dash { color: var(--accent-2); }
 .project .chips li { border-color: var(--line); background: transparent; }
+/* Stack chips point to the bullets that use them */
+.js .stack-chips li { cursor: pointer; }
+.stack-chips li:hover, .stack-chips li:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.stack-chips li.is-on, .stack-chips li[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.stack-hint { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+.project .bullets li { transition: opacity .25s var(--ease), transform .25s var(--ease); }
+.project.is-tracing .bullets li { opacity: .4; }
+.project.is-tracing .bullets li.is-used { opacity: 1; transform: translateX(4px); }
+.project.is-tracing .bullets li.is-used::before { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .project .bullets li { transition: none; } .project.is-tracing .bullets li.is-used { transform: none; } }
+.motion-off .project .bullets li { transition: none; }
+.motion-off .project.is-tracing .bullets li.is-used { transform: none; }
 
 /* Skills */
 .skills-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
