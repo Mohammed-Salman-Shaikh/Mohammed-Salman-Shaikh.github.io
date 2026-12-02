@@ -730,6 +730,29 @@ body.scrolled .topnav {
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
 
+/* ---------- Floating back-to-top ---------- */
+.to-top {
+  position: fixed; z-index: 55;
+  right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 50%; color: var(--ink); text-decoration: none;
+  background: var(--surface-strong); box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: opacity .25s ease, transform .25s ease, color .2s ease;
+}
+.js .to-top:not(.show) { opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none; visibility: hidden; }
+.to-top > svg { grid-area: 1 / 1; }
+.to-top-ring { width: 48px; height: 48px; transform: rotate(-90deg); }
+.to-top-ring circle { fill: none; stroke-width: 3; }
+.to-top-track { stroke: var(--line-strong); }
+.to-top-fill { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.to-top-arrow { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.to-top:hover, .to-top:focus-visible { color: var(--accent); }
+.to-top:hover .to-top-arrow, .to-top:focus-visible .to-top-arrow { transform: translateY(-3px); }
+.to-top:active { transform: scale(.94); }
+.motion-off .to-top, .motion-off .to-top-arrow { transition: none; }
+.motion-off .to-top:hover .to-top-arrow { transform: none; }
+
 /* ---------- Print / Save as PDF ----------
    A clean, one-column, ink-friendly copy for recruiters who print
    the page or save it as a PDF. Always light, no motion, no canvas. */
@@ -745,7 +768,7 @@ body.scrolled .topnav {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 
   /* Screen-only chrome */
-  #scene, #sparks, .scroll-progress, .topnav, .skip-link, .hero-foot, .hero-eyebrow,
+  #scene, #sparks, .scroll-progress, .topnav, .to-top, .skip-link, .hero-foot, .hero-eyebrow,
   .section-hint, .skills-viewport, .js-only, .contact-links, .caret { display: none !important; }
 
   /* Everything visible, nothing waiting for a scroll reveal */
