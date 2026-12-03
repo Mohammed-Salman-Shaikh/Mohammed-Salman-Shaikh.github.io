@@ -227,9 +227,9 @@
             <p class="panel-meta"><time datetime="2026-11">November 2026</time></p>
           </div>
           <ul class="bullets">
-            <li>Fixed <strong>tablet cache eviction</strong> so an ALTER or DROP of one table clears only that table's cached tablets, not same-named tables in other keyspaces, keeping the old API working. <a class="link" href="https://github.com/scylladb/java-driver/pull/1434" target="_blank" rel="noopener noreferrer">PR #1434</a></li>
-            <li>Added argument validation to <strong>QueryOptions.setSerialConsistencyLevel</strong> and made equals null-safe, with new <strong>unit tests</strong>. <a class="link" href="https://github.com/scylladb/java-driver/pull/1416" target="_blank" rel="noopener noreferrer">PR #1416</a></li>
-            <li>Made <strong>ShardingInfo Serializable</strong> so node metadata no longer fails with NotSerializableException, with a round-trip serialization test. <a class="link" href="https://github.com/scylladb/java-driver/pull/1412" target="_blank" rel="noopener noreferrer">PR #1412</a></li>
+            <li>Changing or dropping one table no longer wipes the <strong>cached routing data</strong> of other tables that share its name, so apps keep sending queries <strong>straight to the right node</strong>, with no breaking change for existing users. <a class="link" href="https://github.com/scylladb/java-driver/pull/1434" target="_blank" rel="noopener noreferrer">PR #1434</a></li>
+            <li>A wrong consistency setting is now <strong>rejected the moment it is set</strong>, instead of letting the app start and then <strong>fail later on queries</strong>, backed by new unit tests. <a class="link" href="https://github.com/scylladb/java-driver/pull/1416" target="_blank" rel="noopener noreferrer">PR #1416</a></li>
+            <li>Driver errors can now be <strong>passed between JVMs</strong>, for example from forked test runners, so teams see <strong>the real failure</strong> instead of a misleading NotSerializableException. <a class="link" href="https://github.com/scylladb/java-driver/pull/1412" target="_blank" rel="noopener noreferrer">PR #1412</a></li>
           </ul>
           <p class="oss-all"><a class="link" href="https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged" target="_blank" rel="noopener noreferrer">See all merged PRs on GitHub <span aria-hidden="true">&#8599;</span></a></p>
         </article>

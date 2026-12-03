@@ -37,9 +37,9 @@ Java Backend Developer with 2+ years of experience building server-side applicat
 ### ScyllaDB Java Driver (scylladb/java-driver), November 2026
 - Link: https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged
 - 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
-- Fixed tablet cache eviction so an ALTER or DROP of one table clears only that table's cached tablets, not same-named tables in other keyspaces, keeping the old API working (PR #1434: https://github.com/scylladb/java-driver/pull/1434).
-- Added argument validation to QueryOptions.setSerialConsistencyLevel and made equals null-safe, with new unit tests (PR #1416: https://github.com/scylladb/java-driver/pull/1416).
-- Made ShardingInfo Serializable so node metadata no longer fails with NotSerializableException, with a round-trip serialization test (PR #1412: https://github.com/scylladb/java-driver/pull/1412).
+- Changing or dropping one table no longer wipes the cached routing data of other tables that share its name, so apps keep sending queries straight to the right node, with no breaking change for existing users (PR #1434: https://github.com/scylladb/java-driver/pull/1434).
+- A wrong consistency setting is now rejected the moment it is set, instead of letting the app start and then fail later on queries, backed by new unit tests (PR #1416: https://github.com/scylladb/java-driver/pull/1416).
+- Driver errors can now be passed between JVMs, for example from forked test runners, so teams see the real failure instead of a misleading NotSerializableException (PR #1412: https://github.com/scylladb/java-driver/pull/1412).
 
 ## Skills
 - Languages: Java, JavaScript, Groovy
