@@ -498,6 +498,10 @@ body.scrolled .topnav {
 .project-title { margin-bottom: 14px; }
 .project-title .dash { color: var(--accent-2); }
 .project .chips li { border-color: var(--line); background: transparent; }
+.oss .panel-org { font-size: .95rem; }
+.oss .bullets li { min-width: 0; overflow-wrap: anywhere; }
+.oss .bullets .link { white-space: nowrap; font-weight: 650; }
+.oss-all { margin-top: 1.2rem; }
 
 /* Skills */
 .skills-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
