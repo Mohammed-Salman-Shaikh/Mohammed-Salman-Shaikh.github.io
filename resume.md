@@ -32,9 +32,9 @@ Java Backend Developer with 2+ years of experience building server-side applicat
 - Secure JWT-based authentication with persistent HTTP-cookie sessions.
 - MongoDB schema and backend APIs to store and manage user chat history, with user-controlled deletion.
 - Responsive Material-UI interface that renders code blocks.
+- GitHub: https://github.com/Mohammed-Salman-Shaikh/ChatIQ
 
-## Open Source
-### ScyllaDB Java Driver (scylladb/java-driver), November 2026
+### ScyllaDB Java Driver: Open Source Contributions (November 2026)
 - Link: https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged
 - 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
 - Changing or dropping one table no longer wipes the cached routing data of other tables that share its name, so apps keep sending queries straight to the right node, with no breaking change for existing users (PR #1434: https://github.com/scylladb/java-driver/pull/1434).
