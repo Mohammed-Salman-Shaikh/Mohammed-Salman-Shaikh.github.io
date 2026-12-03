@@ -67,6 +67,7 @@
       <li><a href="#about" data-nav="about">About</a></li>
       <li><a href="#experience" data-nav="experience">Experience</a></li>
       <li><a href="#projects" data-nav="projects">Projects</a></li>
+      <li><a href="#open-source" data-nav="opensource">Open Source</a></li>
       <li><a href="#skills" data-nav="skills">Skills</a></li>
       <li><a href="#education" data-nav="education">Education</a></li>
       <li><a href="#contact" data-nav="contact">Contact</a></li>
@@ -211,10 +212,34 @@
       </div>
     </section>
 
+    <section id="open-source" class="section" data-shot="opensource">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="idx">04</span> Open Source</p>
+          <h2 class="section-title">Open Source</h2>
+        </div>
+        <article class="panel project oss reveal" id="oss-scylla" data-proof="ScyllaDB Java Driver · 3 merged PRs" data-proof-kind="Open source">
+          <div class="project-top">
+            <div>
+              <h3 class="panel-title project-title">ScyllaDB Java Driver<span class="dash">:</span> 3 merged pull requests</h3>
+              <p class="panel-org">scylladb/java-driver, the Java driver for ScyllaDB and Apache Cassandra</p>
+            </div>
+            <p class="panel-meta"><time datetime="2026-11">November 2026</time></p>
+          </div>
+          <ul class="bullets">
+            <li>Fixed <strong>tablet cache eviction</strong> so an ALTER or DROP of one table clears only that table's cached tablets, not same-named tables in other keyspaces, keeping the old API working. <a class="link" href="https://github.com/scylladb/java-driver/pull/1434" target="_blank" rel="noopener noreferrer">PR #1434</a></li>
+            <li>Added argument validation to <strong>QueryOptions.setSerialConsistencyLevel</strong> and made equals null-safe, with new <strong>unit tests</strong>. <a class="link" href="https://github.com/scylladb/java-driver/pull/1416" target="_blank" rel="noopener noreferrer">PR #1416</a></li>
+            <li>Made <strong>ShardingInfo Serializable</strong> so node metadata no longer fails with NotSerializableException, with a round-trip serialization test. <a class="link" href="https://github.com/scylladb/java-driver/pull/1412" target="_blank" rel="noopener noreferrer">PR #1412</a></li>
+          </ul>
+          <p class="oss-all"><a class="link" href="https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged" target="_blank" rel="noopener noreferrer">See all merged PRs on GitHub <span aria-hidden="true">&#8599;</span></a></p>
+        </article>
+      </div>
+    </section>
+
     <section id="skills" class="section" data-shot="skills">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="idx">04</span> Skills</p>
+          <p class="eyebrow"><span class="idx">05</span> Skills</p>
           <h2 class="section-title">Skills</h2>
           <p class="section-hint js-only">Hover, focus or tap a group to see where each skill was used on this page.</p>
         </div>
@@ -281,7 +306,7 @@
     <section id="education" class="section" data-shot="education">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="idx">05</span> Education</p>
+          <p class="eyebrow"><span class="idx">06</span> Education</p>
           <h2 class="section-title">Education</h2>
         </div>
         <article class="panel edu reveal">
@@ -327,7 +352,7 @@
     <section id="contact" class="section contact" data-shot="contact">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="idx">06</span> Contact</p>
+          <p class="eyebrow"><span class="idx">07</span> Contact</p>
           <h2 class="section-title">Contact</h2>
         </div>
         <div class="panel contact-panel reveal">
@@ -362,6 +387,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#open-source">Open Source</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -691,6 +717,7 @@
       about:      { pitch: 0.55, dist: 700,  cx: 0.78, yawSpeed: 0.6 },
       experience: { pitch: 0.12, dist: 600,  cx: 0.85, yawSpeed: 0.5 },
       projects:   { pitch: -0.12, dist: 760, cx: 0.80, yawSpeed: 0.7 },
+      opensource: { pitch: 0.05, dist: 700,  cx: 0.82, yawSpeed: 0.6 },
       skills:     { pitch: 0.38, dist: 820,  cx: 0.78, yawSpeed: 0.8 },
       education:  { pitch: 0.75, dist: 980,  cx: 0.75, yawSpeed: 0.5 },
       contact:    { pitch: 0.22, dist: 520,  cx: 0.50, yawSpeed: 1.2 }

@@ -33,6 +33,14 @@ Java Backend Developer with 2+ years of experience building server-side applicat
 - MongoDB schema and backend APIs to store and manage user chat history, with user-controlled deletion.
 - Responsive Material-UI interface that renders code blocks.
 
+## Open Source
+### ScyllaDB Java Driver (scylladb/java-driver), November 2026
+- Link: https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged
+- 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
+- Fixed tablet cache eviction so an ALTER or DROP of one table clears only that table's cached tablets, not same-named tables in other keyspaces, keeping the old API working (PR #1434: https://github.com/scylladb/java-driver/pull/1434).
+- Added argument validation to QueryOptions.setSerialConsistencyLevel and made equals null-safe, with new unit tests (PR #1416: https://github.com/scylladb/java-driver/pull/1416).
+- Made ShardingInfo Serializable so node metadata no longer fails with NotSerializableException, with a round-trip serialization test (PR #1412: https://github.com/scylladb/java-driver/pull/1412).
+
 ## Skills
 - Languages: Java, JavaScript, Groovy
 - Backend & Frameworks: Spring Boot, Spring MVC, Hibernate, JPA, RESTful API Design, Microservices, Node.js
