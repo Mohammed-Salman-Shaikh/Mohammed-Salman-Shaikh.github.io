@@ -196,17 +196,18 @@
           <div class="project-top">
             <div>
               <h3 class="panel-title project-title">ChatIQ<span class="dash">:</span> AI Chat Application</h3>
-              <ul class="chips" aria-label="Stack">
-                <li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li><li>OpenAI API</li><li>JWT</li><li>Material-UI</li>
+              <ul class="chips stack-chips" aria-label="Stack">
+                <li data-tech="mongodb">MongoDB</li><li data-tech="express">Express</li><li data-tech="react">React</li><li data-tech="node">Node.js</li><li data-tech="openai">OpenAI API</li><li data-tech="jwt">JWT</li><li data-tech="mui">Material-UI</li>
               </ul>
+              <p class="stack-hint js-only">Hover, focus or tap a tool to see which points use it.</p>
             </div>
             <p class="panel-meta"><time datetime="2023-11">November 2023</time></p>
           </div>
           <ul class="bullets">
-            <li>Full-stack AI chatbot built on the <strong>MERN stack</strong> (MongoDB, Express, React, Node.js), integrating the <strong>OpenAI API</strong> for real-time conversational responses.</li>
-            <li>Secure <strong>JWT</strong>-based authentication with persistent HTTP-cookie sessions.</li>
-            <li>MongoDB schema and backend APIs to store and manage user chat history, with user-controlled deletion.</li>
-            <li>Responsive <strong>Material-UI</strong> interface that renders code blocks.</li>
+            <li data-tech="mongodb express react node openai">Full-stack AI chatbot built on the <strong>MERN stack</strong> (MongoDB, Express, React, Node.js), integrating the <strong>OpenAI API</strong> for real-time conversational responses.</li>
+            <li data-tech="jwt">Secure <strong>JWT</strong>-based authentication with persistent HTTP-cookie sessions.</li>
+            <li data-tech="mongodb">MongoDB schema and backend APIs to store and manage user chat history, with user-controlled deletion.</li>
+            <li data-tech="mui">Responsive <strong>Material-UI</strong> interface that renders code blocks.</li>
           </ul>
         </article>
       </div>
@@ -508,6 +509,40 @@
       if (e.key === 'Escape' && skillInput.value) { e.preventDefault(); skillInput.value = ''; filterSkills(); }
     });
     filterSkills();
+
+    /* ---------- Project stack: chip to bullet links ---------- */
+    Array.prototype.forEach.call(document.querySelectorAll('.project'), function (card) {
+      var chips = card.querySelectorAll('.stack-chips li[data-tech]');
+      var points = card.querySelectorAll('.bullets li[data-tech]');
+      var pinned = null;
+      function show(tech) {
+        card.classList.toggle('is-tracing', !!tech);
+        Array.prototype.forEach.call(chips, function (c) { c.classList.toggle('is-on', c.getAttribute('data-tech') === tech); });
+        Array.prototype.forEach.call(points, function (li) {
+          li.classList.toggle('is-used', !!tech && (' ' + li.getAttribute('data-tech') + ' ').indexOf(' ' + tech + ' ') !== -1);
+        });
+      }
+      Array.prototype.forEach.call(chips, function (c) {
+        var tech = c.getAttribute('data-tech');
+        c.tabIndex = 0;
+        c.setAttribute('role', 'button');
+        c.setAttribute('aria-pressed', 'false');
+        function toggle() {
+          pinned = pinned === tech ? null : tech;
+          Array.prototype.forEach.call(chips, function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-tech') === pinned)); });
+          show(pinned);
+        }
+        c.addEventListener('mouseenter', function () { show(tech); });
+        c.addEventListener('mouseleave', function () { show(pinned); });
+        c.addEventListener('focus', function () { show(tech); });
+        c.addEventListener('blur', function () { show(pinned); });
+        c.addEventListener('click', toggle);
+        c.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+          if (e.key === 'Escape') { pinned = null; Array.prototype.forEach.call(chips, function (o) { o.setAttribute('aria-pressed', 'false'); }); show(null); }
+        });
+      });
+    });
 
     /* ---------- Theme ---------- */
     var themeBtn = document.getElementById('theme-toggle');
