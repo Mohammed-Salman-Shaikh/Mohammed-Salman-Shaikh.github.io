@@ -51,6 +51,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   that shows each skill, with a link straight to it.
 - **Copy email and time in role:** a one-click copy button in Contact, and a live
   "time in role" count next to the Capgemini dates.
+- **Back to top:** a round button appears once you scroll past the top of the page. Its ring
+  fills as you read down, and one click takes you back up.
 - **Footer map:** quick links to every section and to my profiles and Adobe credential.
 - **Print friendly:** printing the page gives a clean, ink-light one-column layout.
 - **Light and dark themes:** follows your system setting, with a toggle in the top bar.
