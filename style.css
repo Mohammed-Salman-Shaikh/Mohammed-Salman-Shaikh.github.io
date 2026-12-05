@@ -497,6 +497,33 @@ body.scrolled .topnav {
   width: 14px; height: 14px; border-radius: 50%;
   background: var(--bg); border: 3px solid var(--accent);
   box-shadow: 0 0 0 5px var(--glow), 0 0 18px var(--accent);
+  transition: background-color .3s var(--ease), transform .3s var(--ease);
+}
+/* Current role ("to Present"): a soft sonar ring around its node */
+.timeline-item.is-current .timeline-node::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid var(--accent); opacity: 0;
+  animation: node-ping 2.6s var(--ease) infinite;
+}
+@keyframes node-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
+/* The rail draws downward once the first role scrolls into view */
+@supports selector(:has(*)) {
+  .js .timeline::before { transform: scaleY(0); transform-origin: top; transition: transform 1.2s var(--ease) .15s; }
+  .js .timeline:has(.timeline-item.in)::before { transform: none; }
+}
+/* Hover or focus inside the role card fills its node and accents the group rules */
+.timeline-item:hover .timeline-node, .timeline-item:focus-within .timeline-node { background: var(--accent); transform: scale(1.15); }
+.work-label::after { transition: background-color .3s var(--ease); }
+.work-group:hover .work-label::after {
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent-2) 40%, transparent));
+}
+.motion-off .timeline-node::after { animation: none; }
+.motion-off .timeline::before { transform: none !important; transition: none; }
+.motion-off .timeline-node { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .timeline-node::after { animation: none !important; }
+  .js .timeline::before { transform: none !important; }
+  .timeline-node { transform: none !important; }
 }
 
 /* Project */
