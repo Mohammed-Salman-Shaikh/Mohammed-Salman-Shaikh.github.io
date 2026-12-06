@@ -422,8 +422,14 @@ body.scrolled .topnav {
   letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
 .fact dd { margin: 4px 0 0; font-size: 1rem; font-weight: 650; overflow-wrap: anywhere; }
+/* Open source fact: spans the whole row and links down to the ScyllaDB card */
+.fact-wide { grid-column: 1 / -1; border-left-color: var(--accent-2); }
+.fact-link { color: inherit; text-decoration: none; background-image: linear-gradient(var(--accent-2), var(--accent-2)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s var(--ease); }
+.fact-link:hover, .fact-link:focus-visible { background-size: 100% 2px; }
+.fact-link span { display: inline-block; color: var(--accent-2); transition: transform .25s var(--ease); }
+.fact-link:hover span { transform: translateY(2px); }
 .motion-off .fact:hover { transform: none; }
-@media (prefers-reduced-motion: reduce) { .fact { transition: none; } .fact:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fact, .fact-link, .fact-link span { transition: none; } .fact:hover, .fact-link:hover span { transform: none; } }
 
 .panel-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 24px;
