@@ -45,7 +45,7 @@
       try { var t = localStorage.getItem('theme'); if (t) d.setAttribute('data-theme', t); } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body data-shot="hero">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -97,8 +97,8 @@
           Email me
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/mohammed--salman/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
-        <a href="https://github.com/Mohammed-Salman-Shaikh" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        <a href="https://www.linkedin.com/in/mohammed--salman/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://github.com/Mohammed-Salman-Shaikh" target="_blank" rel="noopener noreferrer" class="btn">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
     <div class="container hero-foot">
@@ -203,16 +203,16 @@
             <p class="panel-meta"><time datetime="2026-11">November 2026</time></p>
           </div>
           <ul class="bullets">
-            <li>Changing or dropping one table no longer wipes the <strong>cached routing data</strong> of other tables that share its name, so apps keep sending queries <strong>straight to the right node</strong>, with no breaking change for existing users. <a class="link" href="https://github.com/scylladb/java-driver/pull/1434" target="_blank" rel="noopener noreferrer">PR #1434</a></li>
-            <li>A wrong consistency setting is now <strong>rejected the moment it is set</strong>, instead of letting the app start and then <strong>fail later on queries</strong>, backed by new unit tests. <a class="link" href="https://github.com/scylladb/java-driver/pull/1416" target="_blank" rel="noopener noreferrer">PR #1416</a></li>
-            <li>Driver errors can now be <strong>passed between JVMs</strong>, for example from forked test runners, so teams see <strong>the real failure</strong> instead of a misleading NotSerializableException. <a class="link" href="https://github.com/scylladb/java-driver/pull/1412" target="_blank" rel="noopener noreferrer">PR #1412</a></li>
+            <li>Changing or dropping one table no longer wipes the <strong>cached routing data</strong> of other tables that share its name, so apps keep sending queries <strong>straight to the right node</strong>, with no breaking change for existing users. <a class="link" href="https://github.com/scylladb/java-driver/pull/1434" target="_blank" rel="noopener noreferrer">PR #1434<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li>A wrong consistency setting is now <strong>rejected the moment it is set</strong>, instead of letting the app start and then <strong>fail later on queries</strong>, backed by new unit tests. <a class="link" href="https://github.com/scylladb/java-driver/pull/1416" target="_blank" rel="noopener noreferrer">PR #1416<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li>Driver errors can now be <strong>passed between JVMs</strong>, for example from forked test runners, so teams see <strong>the real failure</strong> instead of a misleading NotSerializableException. <a class="link" href="https://github.com/scylladb/java-driver/pull/1412" target="_blank" rel="noopener noreferrer">PR #1412<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
           <ul class="chips project-tags" aria-label="Tech">
             <li>Java</li><li>JUnit</li><li>Cassandra</li><li>Open source</li>
           </ul>
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged" target="_blank" rel="noopener noreferrer">Merged PRs <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            <a class="btn" href="https://github.com/scylladb/java-driver" target="_blank" rel="noopener noreferrer">Driver repo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn btn-primary" href="https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged" target="_blank" rel="noopener noreferrer">Merged PRs <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/scylladb/java-driver" target="_blank" rel="noopener noreferrer">Driver repo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
         <article class="panel project reveal" id="project-chatiq" data-proof="ChatIQ · MERN AI chat app" data-proof-kind="Project">
@@ -234,7 +234,7 @@
             <li data-tech="mui">Responsive <strong>Material-UI</strong> interface that renders code blocks.</li>
           </ul>
           <div class="project-actions">
-            <a class="btn" href="https://github.com/Mohammed-Salman-Shaikh/ChatIQ" target="_blank" rel="noopener noreferrer">Code on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn" href="https://github.com/Mohammed-Salman-Shaikh/ChatIQ" target="_blank" rel="noopener noreferrer">Code on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
           </div>
         </article>
         </div>
@@ -336,7 +336,7 @@
               <svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 21.5l-2.6-1.9-3.2.1-1-3L2.6 14.8l1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path class="tick" d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>
             </span>
             <h4 class="cert-title">Adobe Certified Professional: Adobe Experience Manager (AEM)</h4>
-            <a href="https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a" target="_blank" rel="noopener noreferrer" class="link">Verify credential <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a" target="_blank" rel="noopener noreferrer" class="link">Verify credential <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
           </article>
           <article class="panel cert reveal" id="cert-aws" data-proof="AWS Certified Cloud Practitioner" data-proof-kind="Certified">
             <span class="cert-badge" aria-hidden="true">
@@ -368,8 +368,8 @@
               <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
               <span class="copy-label">Copy email</span>
             </button>
-            <a href="https://www.linkedin.com/in/mohammed--salman/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
-            <a href="https://github.com/Mohammed-Salman-Shaikh" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+            <a href="https://www.linkedin.com/in/mohammed--salman/" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://github.com/Mohammed-Salman-Shaikh" target="_blank" rel="noopener noreferrer" class="btn">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
           <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
         </div>
@@ -401,9 +401,9 @@
         <h2 class="footer-head">Find me</h2>
         <ul class="footer-list">
           <li><a href="mailto:salmanmohammed703@gmail.com">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/mohammed--salman/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a></li>
-          <li><a href="https://github.com/Mohammed-Salman-Shaikh" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a></li>
-          <li><a href="https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a" target="_blank" rel="noopener noreferrer">Adobe AEM credential <span aria-hidden="true">&#8599;</span></a></li>
+          <li><a href="https://www.linkedin.com/in/mohammed--salman/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/Mohammed-Salman-Shaikh" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a href="https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a" target="_blank" rel="noopener noreferrer">Adobe AEM credential <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li>
         </ul>
       </div>
     </div>
