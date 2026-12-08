@@ -767,6 +767,40 @@ body.scrolled .topnav {
 @media (prefers-reduced-motion: reduce) {
   .btn-copy.is-copied .i-check { animation: none; }
 }
+.channels {
+  list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px dashed var(--line-strong);
+  display: grid; gap: 12px; grid-template-columns: 1fr;
+}
+@media (min-width: 640px) { .channels { grid-template-columns: repeat(2, 1fr); } }
+.channel {
+  position: relative; display: flex; align-items: center; gap: 14px; min-width: 0;
+  padding: 14px 16px; border-radius: 14px; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent);
+  overflow: hidden; isolation: isolate;
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.channel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent-2) 14%, transparent));
+  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
+}
+.channel:hover, .channel:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 14px 30px -18px var(--accent); }
+.channel:hover::before, .channel:focus-visible::before { transform: scaleX(1); }
+.channel-icon {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
+  color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.channel svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.channel-text { display: flex; flex-direction: column; min-width: 0; }
+.channel-name { font-weight: 700; }
+.channel-handle { font-family: var(--mono); font-size: .82rem; color: var(--muted); overflow-wrap: anywhere; }
+.channel-arrow { margin-left: auto; flex: none; color: var(--muted); transition: transform .3s var(--ease), color .3s; }
+.channel:hover .channel-arrow, .channel:focus-visible .channel-arrow { color: var(--accent); transform: translate(3px, -3px); }
+.motion-off .channel, .motion-off .channel-arrow { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .channel, .channel::before, .channel-arrow { transition: none; }
+  .channel:hover, .channel:focus-visible, .channel:hover .channel-arrow, .channel:focus-visible .channel-arrow { transform: none; }
+}
 
 /* Footer */
 .footer {
@@ -915,6 +949,8 @@ body.scrolled .topnav {
   .hero-links a[href^="http"]::after, .cert a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444444; word-break: break-all; }
   .hero-links a[href^="mailto:"]::after { content: ": salmanmohammed703@gmail.com"; }
   .contact-email { font-size: 14pt; color: #111111 !important; -webkit-text-fill-color: #111111; background: none !important; }
+  .channel-icon, .channel-arrow, .channel::before { display: none !important; }
+  .channel { border: 0; padding: 0; background: none; box-shadow: none; }
 
   h2, h3, h4 { break-after: avoid; }
   .footer { background: none; border-top: .75pt solid var(--line); padding: 6pt 0 0; margin-top: 12pt; }
