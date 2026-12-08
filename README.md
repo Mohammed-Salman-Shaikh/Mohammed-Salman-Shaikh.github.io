@@ -35,6 +35,7 @@ Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
   notification system, deployed on Microsoft Azure with Maven/Jenkins CI/CD.
 - **ChatIQ, AI chat application** (November 2023): full-stack MERN chatbot using the OpenAI API,
   with JWT authentication and persistent chat history.
+- **ScyllaDB Java Driver: Open Source Contributions** (November 2026): 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
 
 ## About this site
 
@@ -53,6 +54,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   "time in role" count next to the Capgemini dates.
 - **Back to top:** a round button appears once you scroll past the top of the page. Its ring
   fills as you read down, and one click takes you back up.
+- **Share a section:** a small link button next to every section title copies a direct
+  link to that section, handy for sending someone straight to Experience or Projects.
 - **Footer map:** quick links to every section and to my profiles and Adobe credential.
 - **Print friendly:** printing the page gives a clean, ink-light one-column layout.
 - **Light and dark themes:** follows your system setting, with a toggle in the top bar.
