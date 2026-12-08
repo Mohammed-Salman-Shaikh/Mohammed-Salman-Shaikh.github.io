@@ -35,6 +35,7 @@ Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
   notification system, deployed on Microsoft Azure with Maven/Jenkins CI/CD.
 - **ChatIQ, AI chat application** (November 2023): full-stack MERN chatbot using the OpenAI API,
   with JWT authentication and persistent chat history.
+- **ScyllaDB Java Driver: Open Source Contributions** (November 2026): 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
 
 ## About this site
 
