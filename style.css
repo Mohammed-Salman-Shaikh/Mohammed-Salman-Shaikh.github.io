@@ -377,6 +377,34 @@ body.scrolled .topnav {
   font-size: clamp(2.1rem, 6vw, 3.6rem);
   font-weight: 800; letter-spacing: -0.035em;
 }
+/* Copy-link button next to each section title */
+.title-row { display: flex; align-items: center; gap: 14px; }
+.title-row .section-title { min-width: 0; }
+.sec-link {
+  position: relative; flex: none; margin-top: 10px;
+  display: inline-grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 12px; border: 1px solid var(--line-strong);
+  background: transparent; color: var(--muted); cursor: pointer;
+  opacity: .55; transition: opacity .2s, color .2s, border-color .2s, transform .2s var(--ease);
+}
+.sec-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.section-head:hover .sec-link, .sec-link:focus-visible { opacity: 1; }
+.sec-link:hover { color: var(--accent); border-color: var(--accent); transform: rotate(-12deg); }
+.sec-link.is-copied { opacity: 1; color: var(--accent); border-color: var(--accent); }
+.sec-link-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 4px;
+  padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  font-size: .78rem; font-weight: 600; background: var(--accent); color: var(--accent-ink);
+  opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s var(--ease);
+}
+.sec-link.is-copied .sec-link-tip { opacity: 1; translate: -50% 0; }
+@media (prefers-reduced-motion: reduce) { .sec-link, .sec-link-tip { transition: none; } .sec-link:hover { transform: none; } }
+.motion-off .sec-link, .motion-off .sec-link-tip { transition: none; }
+.motion-off .sec-link:hover { transform: none; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .section-hint { margin-top: 12px; color: var(--muted); font-size: .95rem; }
 .no-js .js-only { display: none; }
 
@@ -850,6 +878,7 @@ body.scrolled .topnav {
   .section { padding-block: 12pt 0; }
   .section-head { margin-bottom: 6pt; }
   .section-head .eyebrow { display: none; }
+  .sec-link { display: none; }
   .section-title { font-size: 14pt; border-bottom: .75pt solid var(--line); padding-bottom: 2pt; }
   .subhead { margin-top: 10pt; }
 

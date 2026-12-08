@@ -484,6 +484,38 @@
       });
     });
 
+    /* ---------- Copy a link to any section ---------- */
+    var secStatus = document.createElement('p');
+    secStatus.className = 'visually-hidden'; secStatus.setAttribute('role', 'status');
+    body.appendChild(secStatus);
+    Array.prototype.forEach.call(document.querySelectorAll('main .section[id] .section-head'), function (head) {
+      var title = head.querySelector('.section-title');
+      var id = head.closest('.section').id;
+      if (!title) return;
+      var row = document.createElement('div');
+      row.className = 'title-row';
+      title.parentNode.insertBefore(row, title);
+      row.appendChild(title);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'sec-link';
+      b.setAttribute('aria-label', 'Copy link to the ' + title.textContent + ' section');
+      b.title = 'Copy link to this section';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="sec-link-tip" aria-hidden="true">Link copied</span>';
+      row.appendChild(b);
+      var t;
+      b.addEventListener('click', function () {
+        var url = location.href.split('#')[0] + '#' + id;
+        copyText(url).then(function () {
+          b.classList.add('is-copied');
+          secStatus.textContent = 'Link to the ' + title.textContent + ' section copied.';
+        }, function () {
+          secStatus.textContent = 'Could not copy. The link is ' + url + '.';
+        });
+        clearTimeout(t);
+        t = setTimeout(function () { b.classList.remove('is-copied'); secStatus.textContent = ''; }, 1800);
+      });
+    });
+
     /* ---------- Skill filter ---------- */
     var skillInput = document.getElementById('skill-search');
     var skillCount = document.getElementById('skill-count');
