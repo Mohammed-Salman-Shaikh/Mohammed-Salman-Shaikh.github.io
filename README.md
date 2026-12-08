@@ -71,10 +71,14 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 | `prompts.md` | Copy-paste prompts used to plan and build the portfolio |
 | `resume-example.md` | A fictional example resume showing the expected detail level |
 | `.github/workflows/ai-fix-tests.yml` | GitHub Actions checks for pull requests and branches |
+| `tests/` | Node built-in test runner checks, for example that the skill graph is hidden on small screens |
 
 ### Run it locally
 
 Clone the repo and open `index.html` in your browser. Nothing to install.
+
+Before a pull request, run the tests from the repo folder with `node --test tests/*.js`
+(Node 18 or newer, nothing to install).
 
 ### Always improving
 
