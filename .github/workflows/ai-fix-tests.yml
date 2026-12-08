@@ -177,6 +177,26 @@ jobs:
               sys.exit(1)
           print("HTML, links, CSS and content rules all OK.")
 
+      - name: style.css?v=N is bumped when style.css changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # Browsers and GitHub Pages cache style.css, so index.html loads it as
+          # style.css?v=N. A pull request that edits style.css must change N.
+          git fetch --no-tags --depth=1 origin "$BASE_REF"
+          if ! git diff --name-only FETCH_HEAD HEAD | grep -qx 'style.css'; then
+            echo "style.css not changed, nothing to check."; exit 0
+          fi
+          base_v=$(git show FETCH_HEAD:index.html | grep -o 'style\.css?v=[0-9]*' | head -1)
+          head_v=$(grep -o 'style\.css?v=[0-9]*' index.html | head -1)
+          echo "Base: ${base_v:-none}  This PR: ${head_v:-none}"
+          if [ -z "$head_v" ] || [ "$base_v" = "$head_v" ]; then
+            echo "::error file=index.html::style.css changed but the style.css?v=N link in index.html was not bumped. Raise N by one so browsers load the new styles."
+            exit 1
+          fi
+          echo "style.css?v= bumped, OK."
+
       - name: JavaScript syntax check
         run: |
           shopt -s nullglob
