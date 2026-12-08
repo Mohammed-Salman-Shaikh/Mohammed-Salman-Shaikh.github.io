@@ -70,10 +70,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 | `index.html` | The page itself |
 | `style.css` | All styles, including both themes |
 | `resume.md` | The single source of facts the page is built from |
-| `AGENTS.md` | Rules for AI coding agents that edit this repo (never invent facts) |
-| `prompts.md` | Copy-paste prompts used to plan and build the portfolio |
-| `resume-example.md` | A fictional example resume showing the expected detail level |
-| `.github/workflows/ai-fix-tests.yml` | GitHub Actions checks for pull requests and branches |
+| `CONTRIBUTING.md` | The rules every change follows (facts only from resume.md) |
+| `.github/workflows/checks.yml` | GitHub Actions checks for pull requests and branches |
 | `tests/` | Node built-in test runner checks, for example that the skill graph is hidden on small screens |
 
 ### Run it locally
