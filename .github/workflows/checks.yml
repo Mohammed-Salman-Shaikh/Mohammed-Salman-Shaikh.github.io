@@ -152,8 +152,12 @@ jobs:
                       f.write("\n" * (line - 1) + body)
           print(f"Found {len(p.ids)} ids, {len(p.refs)} links/refs, {n} inline JS blocks.")
 
-          # Content rules from CONTRIBUTING.md
-          for fname in ("index.html", "README.md", "resume.md", "style.css"):
+          # Content rules from CONTRIBUTING.md: no em dash in any tracked Markdown
+          # file, the page or the styles (this workflow is skipped on purpose).
+          import subprocess
+          md = subprocess.run(["git", "ls-files", "*.md"], capture_output=True,
+                              text=True, check=True).stdout.split()
+          for fname in ["index.html", "style.css"] + md:
               if not os.path.exists(fname):
                   continue
               for i, text in enumerate(open(fname, encoding="utf-8"), 1):

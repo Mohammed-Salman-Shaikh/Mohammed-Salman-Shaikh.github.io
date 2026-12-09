@@ -37,6 +37,14 @@ Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
   with JWT authentication and persistent chat history.
 - **ScyllaDB Java Driver: Open Source Contributions** (November 2026): 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
 
+## Education and certifications
+
+- **Bachelor of Technology, Computer Engineering**, Presidency University, Bangalore
+  (August 2019 to June 2023)
+- [Adobe Certified Professional: Adobe Experience Manager (AEM)](https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a)
+- AWS Certified Cloud Practitioner
+- Java Certification
+
 ## About this site
 
 A single static page, hand-written in plain HTML, CSS and a little JavaScript.
