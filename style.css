@@ -583,7 +583,8 @@ body.scrolled .topnav {
 .work-group:hover .work-label::after {
   background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent-2) 40%, transparent));
 }
-.motion-off .timeline-node::after { animation: none; }
+.motion-off .timeline-node::after,
+.motion-off .timeline-item.is-current .timeline-node::after { animation: none; }
 .motion-off .timeline::before { transform: none !important; transition: none; }
 .motion-off .timeline-node { transform: none !important; }
 @media (prefers-reduced-motion: reduce) {
