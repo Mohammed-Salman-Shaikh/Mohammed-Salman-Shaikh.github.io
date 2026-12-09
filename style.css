@@ -549,6 +549,36 @@ body.scrolled .topnav {
   letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
 }
 .work-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* Each theme sits on its own soft card with an icon, so the four areas read as separate blocks */
+.work-group {
+  position: relative; min-width: 0; padding: 14px 16px 16px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface-strong); overflow: hidden;
+  transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.work-group::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease);
+}
+.work-group:hover, .work-group:focus-within {
+  transform: translateY(-2px); border-color: var(--line-strong);
+  box-shadow: 0 14px 28px -20px var(--accent);
+}
+@media (max-width: 480px) { .work-group { padding: 12px 12px 14px; } }
+.work-group:hover::before, .work-group:focus-within::before { transform: scaleX(1); }
+.work-icon {
+  display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px;
+  border-radius: 8px; background: var(--glow); color: var(--accent);
+  transition: background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+}
+.work-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.work-group:hover .work-icon, .work-group:focus-within .work-icon { background: var(--accent); color: var(--accent-ink); transform: rotate(-6deg); }
+.motion-off .work-group, .motion-off .work-group::before, .motion-off .work-icon { transition: none; }
+.motion-off .work-group:hover, .motion-off .work-group:focus-within, .motion-off .work-group:hover .work-icon { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .work-group, .work-group::before, .work-icon { transition: none; }
+  .work-group:hover, .work-group:focus-within, .work-group:hover .work-icon, .work-group:focus-within .work-icon { transform: none; }
+}
 
 /* Timeline */
 .timeline { position: relative; padding-left: 26px; }
@@ -941,6 +971,8 @@ body.scrolled .topnav {
   .timeline::before, .timeline-node, .cert-badge { display: none; }
   .bullets li { break-inside: avoid; }
   .work-groups { display: block; }
+  .work-group { padding: 0; border: 0; background: none; box-shadow: none; }
+  .work-group::before, .work-icon { display: none; }
   .work-group + .work-group { margin-top: 6pt; }
   .work-label { margin-bottom: 3pt; color: #111111; }
   .bullets strong { background: none; padding: 0; }
