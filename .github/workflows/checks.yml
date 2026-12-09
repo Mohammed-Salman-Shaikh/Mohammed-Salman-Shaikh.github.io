@@ -1,13 +1,13 @@
-# Fast checks for the static portfolio. Runs on every branch the n8n
-# AI Coding Agent pushes (ai-fix/...), on pull requests, and on demand.
+# Fast checks for the static portfolio. Runs on every pushed branch
+# except main, on pull requests, and on demand.
 # No npm and no installs: it only uses the Python and Node that come
 # with the GitHub runner, so it is free and finishes in well under a minute.
-name: ai-fix-tests
+name: checks
 
 on:
   push:
-    branches:
-      - 'ai-fix/**'
+    branches-ignore:
+      - main
   pull_request:
   workflow_dispatch:
 
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ai-fix-tests-${{ github.ref }}
+  group: checks-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -31,7 +31,7 @@ jobs:
 
       - name: Required files are present
         run: |
-          for f in index.html style.css resume.md AGENTS.md; do
+          for f in index.html style.css resume.md CONTRIBUTING.md; do
             if [ ! -f "$f" ]; then echo "::error file=$f::Missing required file $f"; exit 1; fi
           done
           echo "All required files present."
@@ -125,7 +125,7 @@ jobs:
                   continue
               if re.match(r"^(https?:)?//", val):
                   if tag == "script" or (tag == "link" and "stylesheet" in (a.get("rel") or "")) or tag == "img":
-                      err("index.html", f"External asset not allowed by AGENTS.md: {val}", line)
+                      err("index.html", f"External asset not allowed by CONTRIBUTING.md: {val}", line)
                   continue
               if re.match(r"^(mailto:|tel:|data:|javascript:)", val):
                   continue
@@ -152,7 +152,7 @@ jobs:
                       f.write("\n" * (line - 1) + body)
           print(f"Found {len(p.ids)} ids, {len(p.refs)} links/refs, {n} inline JS blocks.")
 
-          # Content rules from AGENTS.md: no em dash in any tracked Markdown
+          # Content rules from CONTRIBUTING.md: no em dash in any tracked Markdown
           # file, the page or the styles (this workflow is skipped on purpose).
           import subprocess
           md = subprocess.run(["git", "ls-files", "*.md"], capture_output=True,
@@ -162,7 +162,7 @@ jobs:
                   continue
               for i, text in enumerate(open(fname, encoding="utf-8"), 1):
                   if "—" in text:
-                      err(fname, "Em dash found (AGENTS.md says never use it)", i)
+                      err(fname, "Em dash found (CONTRIBUTING.md says never use it)", i)
                   if fname == "index.html" and re.search(r"lorem ipsum|coming soon|add your project here", text, re.I):
                       err(fname, "Placeholder text found", i)
 
@@ -174,7 +174,7 @@ jobs:
           if css_nc.count("{") != css_nc.count("}"):
               err("style.css", f'Unbalanced braces: {css_nc.count("{")} "{{" vs {css_nc.count("}")} "}}"')
           for m in re.finditer(r"@import\s+(url\()?['\"]?(https?:)?//", css_nc):
-              err("style.css", "External @import not allowed by AGENTS.md")
+              err("style.css", "External @import not allowed by CONTRIBUTING.md")
 
           if errors:
               print(f"\n{len(errors)} problem(s) found.")
@@ -214,7 +214,7 @@ jobs:
 
       - name: Run tests if any exist
         run: |
-          # Picks up files the agent may add, e.g. tests/foo.test.js or spec/bar.spec.mjs
+          # Picks up any test files, e.g. tests/foo.test.js or spec/bar.spec.mjs
           mapfile -t tests < <(git ls-files | grep -E '(^|/)(tests?|spec|__tests__)/.*\.(m|c)?js$|\.(test|spec)\.(m|c)?js$' || true)
           if [ ${#tests[@]} -eq 0 ]; then echo "No test files found, skipping."; exit 0; fi
           echo "Running ${#tests[@]} test file(s) with the built-in Node test runner:"
