@@ -37,6 +37,14 @@ Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
   with JWT authentication and persistent chat history.
 - **ScyllaDB Java Driver: Open Source Contributions** (November 2026): 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
 
+## Education and certifications
+
+- **Bachelor of Technology, Computer Engineering**, Presidency University, Bangalore
+  (August 2019 to June 2023)
+- [Adobe Certified Professional: Adobe Experience Manager (AEM)](https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a)
+- AWS Certified Cloud Practitioner
+- Java Certification
+
 ## About this site
 
 A single static page, hand-written in plain HTML, CSS and a little JavaScript.
@@ -70,10 +78,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 | `index.html` | The page itself |
 | `style.css` | All styles, including both themes |
 | `resume.md` | The single source of facts the page is built from |
-| `AGENTS.md` | Rules for AI coding agents that edit this repo (never invent facts) |
-| `prompts.md` | Copy-paste prompts used to plan and build the portfolio |
-| `resume-example.md` | A fictional example resume showing the expected detail level |
-| `.github/workflows/ai-fix-tests.yml` | GitHub Actions checks for pull requests and branches |
+| `CONTRIBUTING.md` | The rules every change follows (facts only from resume.md) |
+| `.github/workflows/checks.yml` | GitHub Actions checks for pull requests and branches |
 | `tests/` | Node built-in test runner checks, for example that the skill graph is hidden on small screens |
 
 ### Run it locally
