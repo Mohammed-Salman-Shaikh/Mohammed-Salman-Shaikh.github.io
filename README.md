@@ -58,6 +58,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   canvas only while it plays. Turned off by the pause button and by reduced-motion settings.
 - **Where I used it:** pick a skill group to see the work, project or certificate on the page
   that shows each skill, with a link straight to it.
+- **Proof dots:** skills with a small dot are the ones backed by work, a project or a
+  certificate on the page, so the proven skills stand out at a glance.
 - **Copy email and time in role:** a one-click copy button in Contact, and a live
   "time in role" count next to the Capgemini dates.
 - **Back to top:** a round button appears once you scroll past the top of the page. Its ring

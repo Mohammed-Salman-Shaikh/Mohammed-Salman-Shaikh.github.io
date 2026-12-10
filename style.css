@@ -739,6 +739,17 @@ body.scrolled .topnav {
 /* !important: beats the scroll-reveal and paused-motion opacity rules */
 .skills-grid .skill-group.is-dim { opacity: .35 !important; }
 .chips li.is-match { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+/* Proof dots: a skill chip that links to work, a project or a certificate on this page */
+.skills-grid .chips li[data-used] { display: inline-flex; align-items: center; gap: 6px; }
+.skills-grid .chips li[data-used]::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: background .25s, box-shadow .25s;
+}
+.skills-grid .chips li.is-match[data-used]::before { background: var(--accent-ink); box-shadow: none; }
+.skill-group.is-active .chips li[data-used]::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 10px var(--accent); }
+.proof-key { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 16px; color: var(--muted); font-size: .9rem; }
+.proof-key-dot { width: 7px; height: 7px; margin-top: .6em; border-radius: 50%; flex: none; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
 
 /* Education + certs */
 .subhead {
@@ -983,6 +994,7 @@ body.scrolled .topnav {
   .skill-heading { margin-bottom: 4pt; }
   .skill-heading::after { display: none; }
   .skill-filter { display: none; }
+  .proof-key, .skills-grid .chips li[data-used]::before { display: none; }
   .skills-grid .skill-group.is-dim { opacity: 1 !important; }
   .chips { gap: 3pt; }
   .chips li { border: .75pt solid var(--line-strong); background: none; color: #111111; padding: 0 5pt; }
