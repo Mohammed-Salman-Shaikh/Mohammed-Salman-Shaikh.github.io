@@ -33,9 +33,9 @@ Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
   Spring Boot for Atlas Copco's global website (including its other brands), RESTful APIs with Sling servlets and
   OSGi services, an automated job-expiry feature, and an event-driven asset-publish
   notification system, deployed on Microsoft Azure with Maven/Jenkins CI/CD.
-- **ChatIQ, AI chat application** (November 2023): full-stack MERN chatbot using the OpenAI API,
+- **[ChatIQ, AI chat application](https://github.com/Mohammed-Salman-Shaikh/ChatIQ)** (November 2023): full-stack MERN chatbot using the OpenAI API,
   with JWT authentication and persistent chat history.
-- **ScyllaDB Java Driver: Open Source Contributions** (November 2026): 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
+- **[ScyllaDB Java Driver: Open Source Contributions](https://github.com/scylladb/java-driver/pulls?q=is%3Apr+author%3AMohammed-Salman-Shaikh+is%3Amerged)** (November 2026): 3 pull requests merged into ScyllaDB's Java driver for ScyllaDB and Apache Cassandra.
 
 ## Education and certifications
 
