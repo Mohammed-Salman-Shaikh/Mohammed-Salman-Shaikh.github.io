@@ -701,6 +701,18 @@
     });
 
     var navLinks = document.querySelectorAll('[data-nav]');
+    var navRow = document.querySelector('.nav-links');
+    /* On narrow screens the nav row scrolls sideways: keep the active link in view
+       by moving only the row, never the page. */
+    function revealNavLink(a) {
+      if (!navRow || navRow.scrollWidth <= navRow.clientWidth) return;
+      var row = navRow.getBoundingClientRect(), r = a.getBoundingClientRect(), pad = 16, dx = 0;
+      if (r.left < row.left + pad) dx = r.left - row.left - pad;
+      else if (r.right > row.right - pad) dx = r.right - row.right + pad;
+      if (!dx) return;
+      var smooth = motionOn && !reduceMQ.matches;
+      navRow.scrollTo({ left: navRow.scrollLeft + dx, behavior: smooth ? 'smooth' : 'auto' });
+    }
     var shotIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -709,7 +721,7 @@
         navLinks.forEach(function (a) {
           var on = a.getAttribute('data-nav') === shot;
           a.classList.toggle('active', on);
-          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (on) { a.setAttribute('aria-current', 'true'); revealNavLink(a); } else a.removeAttribute('aria-current');
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
