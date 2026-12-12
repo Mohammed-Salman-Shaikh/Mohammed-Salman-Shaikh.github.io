@@ -4,7 +4,7 @@
 
 Java Backend Developer with 2+ years of experience at Capgemini, Bangalore, building
 server-side applications with Core Java, Spring Boot, Hibernate/JPA and RESTful APIs.
-Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
+Adobe Certified AEM Professional, AWS Certified Cloud Practitioner and Java Certification.
 
 [LinkedIn](https://www.linkedin.com/in/mohammed--salman/) ·
 [GitHub](https://github.com/Mohammed-Salman-Shaikh) ·
