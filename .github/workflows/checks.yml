@@ -59,6 +59,8 @@ jobs:
                   super().__init__(convert_charrefs=True)
                   self.stack, self.ids, self.refs = [], {}, []
                   self.scripts, self.in_script, self.buf = [], None, []
+                  # New-tab links: open <a target=_blank> line, sr-only depth, sr-only text
+                  self.blank, self.sr_depth, self.sr_text = None, 0, []
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
                   line = self.getpos()[0]
@@ -76,6 +78,13 @@ jobs:
                               self.refs.append((attr, "#" + ref, line, tag, a))
                   if tag == "script":
                       self.in_script, self.buf = (a.get("type") or "", line, a.get("src")), []
+                  if tag == "a" and (a.get("target") or "").lower() == "_blank":
+                      if "noopener" not in (a.get("rel") or "").split():
+                          err("index.html", 'Link with target="_blank" is missing rel="noopener noreferrer"', line)
+                      self.blank, self.sr_depth, self.sr_text = line, 0, []
+                  elif self.blank and tag not in VOID:
+                      if self.sr_depth or "sr-only" in (a.get("class") or "").split():
+                          self.sr_depth += 1
                   if tag not in VOID:
                       self.stack.append((tag, line))
               def handle_startendtag(self, tag, attrs):
@@ -89,6 +98,13 @@ jobs:
                   if tag == "script" and self.in_script:
                       self.scripts.append((*self.in_script, "".join(self.buf)))
                       self.in_script = None
+                  if self.blank:
+                      if tag == "a":
+                          if "opens in a new tab" not in "".join(self.sr_text).lower():
+                              err("index.html", 'Link with target="_blank" has no .sr-only "(opens in a new tab)" text for screen readers', self.blank)
+                          self.blank = None
+                      elif self.sr_depth:
+                          self.sr_depth -= 1
                   while self.stack and self.stack[-1][0] != tag and self.stack[-1][0] in OPTIONAL_CLOSE:
                       self.stack.pop()
                   if self.stack and self.stack[-1][0] == tag:
@@ -99,6 +115,8 @@ jobs:
               def handle_data(self, data):
                   if self.in_script:
                       self.buf.append(data)
+                  if self.blank and self.sr_depth:
+                      self.sr_text.append(data)
 
           html = open("index.html", encoding="utf-8").read()
           p = Checker()
