@@ -618,13 +618,20 @@
       var t = root.getAttribute('data-theme');
       return t ? t === 'dark' : darkMQ.matches;
     }
+    function labelTheme() {
+      var label = isDark() ? 'Switch to light theme' : 'Switch to dark theme';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
+    }
+    labelTheme();
     themeBtn.addEventListener('click', function () {
       var next = isDark() ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       store.set('theme', next);
       readColors();
+      labelTheme();
     });
-    darkMQ.addEventListener && darkMQ.addEventListener('change', function () { readColors(); });
+    darkMQ.addEventListener && darkMQ.addEventListener('change', function () { readColors(); labelTheme(); });
 
     /* ---------- Motion preference ---------- */
     var motionBtn = document.getElementById('motion-toggle');
