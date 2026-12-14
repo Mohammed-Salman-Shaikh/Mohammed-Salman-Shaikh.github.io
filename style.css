@@ -522,7 +522,10 @@ body.scrolled .topnav {
 .project-grid { display: grid; gap: 20px; }
 @media (min-width: 860px) { .project-grid { grid-template-columns: 1fr 1fr; align-items: stretch; } }
 .project-grid .project { display: flex; flex-direction: column; overflow: hidden; transition: transform .35s var(--ease), border-color .35s, box-shadow .35s; }
-.project-grid .project:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+.project-grid .project:hover, .project-grid .project:focus-within {
+  transform: translateY(-4px); border-color: var(--line-strong);
+  box-shadow: var(--shadow), 0 22px 40px -28px var(--accent);
+}
 .project-grid .project .project-top { flex-wrap: wrap; }
 .project-banner {
   position: relative; display: flex; align-items: flex-end; justify-content: space-between;
@@ -538,7 +541,22 @@ body.scrolled .topnav {
     linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 30%, transparent), color-mix(in srgb, var(--accent) 12%, transparent)); }
 .banner-tag { font-family: var(--mono); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); padding: 4px 10px; border-radius: 999px; background: var(--surface-strong); border: 1px solid var(--line); }
 .banner-mark { font-size: clamp(2.6rem, 7vw, 3.4rem); font-weight: 800; line-height: .9; letter-spacing: -.03em; color: var(--ink); opacity: .16; transition: opacity .35s, transform .35s var(--ease); }
-.project:hover .banner-mark { opacity: .32; transform: translateY(-3px); }
+.project:hover .banner-mark, .project:focus-within .banner-mark { opacity: .32; transform: translateY(-3px); }
+/* Project cards: an accent line draws along the banner edge and the tag fills on hover or keyboard focus */
+.project-banner::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
+}
+.project:hover .project-banner::after, .project:focus-within .project-banner::after { transform: scaleX(1); }
+.banner-tag { transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+.project:hover .banner-tag, .project:focus-within .banner-tag { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.motion-off .project-grid .project, .motion-off .banner-mark, .motion-off .project-banner::after, .motion-off .banner-tag { transition: none; }
+.motion-off .project-grid .project:hover, .motion-off .project-grid .project:focus-within, .motion-off .project:hover .banner-mark, .motion-off .project:focus-within .banner-mark { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .project-grid .project, .banner-mark, .project-banner::after, .banner-tag { transition: none; }
+  .project-grid .project:hover, .project-grid .project:focus-within, .project:hover .banner-mark, .project:focus-within .banner-mark { transform: none; }
+}
 .project-tags { margin-top: 1.2rem; }
 .project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 1.4rem; }
 .project-actions .btn { min-height: 42px; padding: 0 16px; font-size: .9rem; }
