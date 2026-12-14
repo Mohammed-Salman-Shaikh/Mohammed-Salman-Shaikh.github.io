@@ -60,7 +60,7 @@
       try { var t = localStorage.getItem('theme'); if (t) d.setAttribute('data-theme', t); } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body data-shot="hero">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -520,7 +520,7 @@
 
     /* ---------- Copy a link to any section ---------- */
     var secStatus = document.createElement('p');
-    secStatus.className = 'visually-hidden'; secStatus.setAttribute('role', 'status');
+    secStatus.className = 'sr-only'; secStatus.setAttribute('role', 'status');
     body.appendChild(secStatus);
     Array.prototype.forEach.call(document.querySelectorAll('main .section[id] .section-head'), function (head) {
       var title = head.querySelector('.section-title');
