@@ -575,7 +575,31 @@
     skillInput.addEventListener('input', filterSkills);
     skillInput.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && skillInput.value) { e.preventDefault(); skillInput.value = ''; filterSkills(); }
+      if (e.key === 'Enter') {
+        /* Enter jumps to the first group that has a match and opens its "where I used it" view */
+        e.preventDefault();
+        var first = document.querySelector('.skill-group .chips li.is-match');
+        if (first) first.closest('.skill-group').focus();
+      }
     });
+    /* Press / anywhere on the page to jump to the skill finder */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var t = e.target, tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      skillInput.focus({ preventScroll: true });
+      skillInput.scrollIntoView({ block: 'center', behavior: motionOn && !reduceMQ.matches ? 'smooth' : 'auto' });
+      skillInput.select();
+    });
+    if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var skillLabel = document.querySelector('.skill-filter-label');
+      skillLabel.appendChild(document.createTextNode(' (press '));
+      var slashKey = document.createElement('kbd');
+      slashKey.textContent = '/';
+      skillLabel.appendChild(slashKey);
+      skillLabel.appendChild(document.createTextNode(' from anywhere)'));
+    }
     filterSkills();
 
     /* ---------- Project stack: chip to bullet links ---------- */
