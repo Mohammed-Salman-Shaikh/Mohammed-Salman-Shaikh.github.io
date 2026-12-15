@@ -1011,7 +1011,7 @@ body.scrolled .topnav {
   .btn { border: 0; background: none !important; color: #111111 !important; padding: 0; min-height: 0; gap: 0; box-shadow: none; }
   .btn svg { display: none; }
   .hero-links { gap: 2pt 16pt; margin-top: 6pt; }
-  .hero-links a[href^="http"]::after, .cert a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444444; word-break: break-all; }
+  .hero-links a[href^="http"]::after, .cert a[href^="http"]::after, .project a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444444; word-break: break-all; }
   .hero-links a[href^="mailto:"]::after { content: ": salmanmohammed703@gmail.com"; }
   .contact-email { font-size: 14pt; color: #111111 !important; -webkit-text-fill-color: #111111; background: none !important; }
   .channel-icon, .channel-arrow, .channel::before { display: none !important; }
