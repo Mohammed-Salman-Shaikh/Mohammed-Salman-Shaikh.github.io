@@ -56,6 +56,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   highlight matching skills and fade the groups that have none. Escape clears it.
 - **Click sparks:** a small burst of sparks wherever you click or tap, drawn on its own
   canvas only while it plays. Turned off by the pause button and by reduced-motion settings.
+- **Project stack chips:** hover, focus or tap a tool in a project card to highlight the
+  points that use it.
 - **Where I used it:** pick a skill group to see the work, project or certificate on the page
   that shows each skill, with a link straight to it.
 - **Proof dots:** skills with a small dot are the ones backed by work, a project or a
