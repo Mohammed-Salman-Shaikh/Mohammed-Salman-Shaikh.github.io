@@ -385,6 +385,10 @@
               <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
               <span class="copy-label">Copy email</span>
             </button>
+            <a id="save-contact" class="btn js-only" href="#contact" download="Mohammed-Salman-Shaikh.vcf" type="text/vcard">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9.5h3M15 13h3"/></svg>
+              <span>Save contact card</span>
+            </a>
           </div>
           <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
           <ul class="channels" aria-label="Profiles">
@@ -517,6 +521,28 @@
         showCopy('Could not copy. The address is ' + email + '.', false);
       });
     });
+
+    // Save contact: a vCard built from the facts on this page (no phone or address)
+    var saveContact = document.getElementById('save-contact');
+    if (saveContact) {
+      var vcard = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        'N:Shaikh;Mohammed Salman;;;', 'FN:Mohammed Salman Shaikh',
+        'TITLE:Java Backend Developer', 'ORG:Capgemini',
+        'EMAIL;TYPE=INTERNET:salmanmohammed703@gmail.com',
+        'URL:https://Mohammed-Salman-Shaikh.github.io/',
+        'X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/mohammed--salman/',
+        'X-SOCIALPROFILE;TYPE=github:https://github.com/Mohammed-Salman-Shaikh',
+        'NOTE:Java Backend Developer\\, 2+ years\\, Java + Spring Boot\\, Capgemini\\, Bangalore. Adobe Certified AEM Professional.',
+        'END:VCARD'
+      ].join('\r\n') + '\r\n';
+      saveContact.href = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+      saveContact.addEventListener('click', function () {
+        copyStatus.textContent = 'Contact card downloaded. Open it to add me to your contacts.';
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () { copyStatus.textContent = ''; }, 3200);
+      });
+    }
 
     /* ---------- Copy a link to any section ---------- */
     var secStatus = document.createElement('p');
