@@ -58,6 +58,15 @@
       var d = document.documentElement;
       d.classList.remove('no-js'); d.classList.add('js');
       try { var t = localStorage.getItem('theme'); if (t) d.setAttribute('data-theme', t); } catch (e) {}
+      // Keep the phone browser bar colour in step with a chosen theme
+      function syncBar() {
+        var c = d.getAttribute('data-theme');
+        if (!c) return;
+        c = c === 'dark' ? '#07080d' : '#f4f1ea';
+        Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { m.setAttribute('content', c); });
+      }
+      syncBar();
+      if (window.MutationObserver) new MutationObserver(syncBar).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
     })();
   </script>
   <link rel="stylesheet" href="style.css?v=8">
