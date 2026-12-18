@@ -4,7 +4,7 @@
 
 Java Backend Developer with 2+ years of experience at Capgemini, Bangalore, building
 server-side applications with Core Java, Spring Boot, Hibernate/JPA and RESTful APIs.
-Adobe Certified AEM Professional and AWS Certified Cloud Practitioner.
+Adobe Certified AEM Professional, AWS Certified Cloud Practitioner and Java Certification.
 
 [LinkedIn](https://www.linkedin.com/in/mohammed--salman/) ·
 [GitHub](https://github.com/Mohammed-Salman-Shaikh) ·
@@ -52,6 +52,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 
 - **3D skill graph:** a canvas graph built live from the Skills section. Hover, focus or tap
   a skill group to highlight it.
+- **Quick facts:** a short summary under About where each fact is a link that jumps to the
+  matching section or certificate.
 - **Skill finder:** type into the box above Skills (for example "Spring" or "Azure") to
   highlight matching skills and fade the groups that have none. Escape clears it.
 - **Click sparks:** a small burst of sparks wherever you click or tap, drawn on its own
@@ -62,6 +64,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   certificate on the page, so the proven skills stand out at a glance.
 - **Copy email and time in role:** a one-click copy button in Contact, and a live
   "time in role" count next to the Capgemini dates.
+- **Save contact card:** one click in Contact downloads a contact card (.vcf) with my name,
+  role, email and profile links, ready to add to a phone or address book.
 - **Back to top:** a round button appears once you scroll past the top of the page. Its ring
   fills as you read down, and one click takes you back up.
 - **Share a section:** a small link button next to every section title copies a direct
