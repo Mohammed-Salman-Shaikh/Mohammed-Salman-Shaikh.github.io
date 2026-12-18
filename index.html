@@ -555,7 +555,7 @@
 
     /* ---------- Copy a link to any section ---------- */
     var secStatus = document.createElement('p');
-    secStatus.className = 'visually-hidden'; secStatus.setAttribute('role', 'status');
+    secStatus.className = 'sr-only'; secStatus.setAttribute('role', 'status');
     body.appendChild(secStatus);
     Array.prototype.forEach.call(document.querySelectorAll('main .section[id] .section-head'), function (head) {
       var title = head.querySelector('.section-title');
