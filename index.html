@@ -699,7 +699,6 @@
     function applyMotion() {
       root.classList.toggle('motion-off', !motionOn);
       motionBtn.setAttribute('aria-pressed', String(!motionOn));
-      motionBtn.setAttribute('aria-label', motionOn ? 'Pause motion' : 'Play motion');
       dirty = true;
     }
     motionBtn.addEventListener('click', function () {
