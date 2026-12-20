@@ -215,6 +215,14 @@ jobs:
                   if m:
                       err(fname, f'Looks like a phone number: "{m.group(0)}" (CONTRIBUTING.md says no phone number on the page)', line)
 
+          # Every https:// link in resume.md must be on the page. Compared
+          # case-insensitively: resume.md writes the portfolio URL with capitals.
+          for i, text in enumerate(open("resume.md", encoding="utf-8"), 1):
+              for url in re.findall(r"https://[^\s)>\]]+", text):
+                  url = url.rstrip(".,;:")
+                  if url.lower() not in low:
+                      err("index.html", f"resume.md line {i} links {url}, but index.html does not")
+
           # CSS: balanced braces and comments, no external imports
           css = open("style.css", encoding="utf-8").read()
           css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
