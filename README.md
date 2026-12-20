@@ -56,6 +56,9 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   matching section or certificate.
 - **Skill finder:** type into the box above Skills (for example "Spring" or "Azure") to
   highlight matching skills and fade the groups that have none. Escape clears it.
+  The search is saved in the address, so a link like
+  [`?skill=Spring#skills`](https://Mohammed-Salman-Shaikh.github.io/?skill=Spring#skills) opens the page
+  with that search already done.
 - **Click sparks:** a small burst of sparks wherever you click or tap, drawn on its own
   canvas only while it plays. Turned off by the pause button and by reduced-motion settings.
 - **Project stack chips:** hover, focus or tap a tool in a project card to highlight the

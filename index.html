@@ -635,6 +635,26 @@
       skillLabel.appendChild(slashKey);
       skillLabel.appendChild(document.createTextNode(' from anywhere)'));
     }
+    /* Shareable search: ?skill=Spring#skills opens the page with that search done,
+       and every search keeps the address bar in step so it can be copied and sent */
+    var skillParams = new URLSearchParams(location.search);
+    var sharedSkill = (skillParams.get('skill') || '').slice(0, 40);
+    function syncSkillUrl() {
+      if (!window.history || !history.replaceState) return;
+      var p = new URLSearchParams(location.search), q = skillInput.value.trim();
+      if (q) p.set('skill', q); else p.delete('skill');
+      var qs = p.toString();
+      history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+    skillInput.addEventListener('input', syncSkillUrl);
+    skillInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') syncSkillUrl(); });
+    if (sharedSkill.trim()) {
+      skillInput.value = sharedSkill;
+      if (!location.hash) {
+        history.replaceState(history.state, '', location.pathname + location.search + '#skills');
+        document.getElementById('skills').scrollIntoView({ block: 'start' });
+      }
+    }
     filterSkills();
 
     /* ---------- Project stack: chip to bullet links ---------- */
