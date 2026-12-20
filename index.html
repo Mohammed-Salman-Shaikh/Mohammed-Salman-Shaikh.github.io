@@ -69,7 +69,7 @@
       if (window.MutationObserver) new MutationObserver(syncBar).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body data-shot="hero">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -228,9 +228,9 @@
             <p class="panel-meta"><time datetime="2026-11">November 2026</time></p>
           </div>
           <ul class="bullets">
-            <li>Changing or dropping one table no longer wipes the <strong>cached routing data</strong> of other tables that share its name, so apps keep sending queries <strong>straight to the right node</strong>, with no breaking change for existing users. <a class="link" href="https://github.com/scylladb/java-driver/pull/1434" target="_blank" rel="noopener noreferrer">PR #1434<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li>A wrong consistency setting is now <strong>rejected the moment it is set</strong>, instead of letting the app start and then <strong>fail later on queries</strong>, backed by new unit tests. <a class="link" href="https://github.com/scylladb/java-driver/pull/1416" target="_blank" rel="noopener noreferrer">PR #1416<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li>Driver errors can now be <strong>passed between JVMs</strong>, for example from forked test runners, so teams see <strong>the real failure</strong> instead of a misleading NotSerializableException. <a class="link" href="https://github.com/scylladb/java-driver/pull/1412" target="_blank" rel="noopener noreferrer">PR #1412<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li>Changing or dropping one table no longer wipes the <strong>cached routing data</strong> of other tables that share its name, so apps keep sending queries <strong>straight to the right node</strong>, with no breaking change for existing users. <a class="pr-badge" href="https://github.com/scylladb/java-driver/pull/1434" target="_blank" rel="noopener noreferrer"><svg class="pr-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="15" r="2.2"/><path d="M6 7.2v9.6M6 7.5c0 4.5 4 7.5 9.8 7.5"/></svg><span class="pr-state">Merged</span> PR #1434<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li>A wrong consistency setting is now <strong>rejected the moment it is set</strong>, instead of letting the app start and then <strong>fail later on queries</strong>, backed by new unit tests. <a class="pr-badge" href="https://github.com/scylladb/java-driver/pull/1416" target="_blank" rel="noopener noreferrer"><svg class="pr-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="15" r="2.2"/><path d="M6 7.2v9.6M6 7.5c0 4.5 4 7.5 9.8 7.5"/></svg><span class="pr-state">Merged</span> PR #1416<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li>Driver errors can now be <strong>passed between JVMs</strong>, for example from forked test runners, so teams see <strong>the real failure</strong> instead of a misleading NotSerializableException. <a class="pr-badge" href="https://github.com/scylladb/java-driver/pull/1412" target="_blank" rel="noopener noreferrer"><svg class="pr-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="15" r="2.2"/><path d="M6 7.2v9.6M6 7.5c0 4.5 4 7.5 9.8 7.5"/></svg><span class="pr-state">Merged</span> PR #1412<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
           <ul class="chips project-tags" aria-label="Tech">
             <li>Java</li><li>JUnit</li><li>Cassandra</li><li>Open source</li>
