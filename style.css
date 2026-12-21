@@ -788,6 +788,29 @@ body.scrolled .topnav {
 }
 .skills-grid .chips li.is-match[data-used]::before { background: var(--accent-ink); box-shadow: none; }
 .skill-group.is-active .chips li[data-used]::before { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 10px var(--accent); }
+/* Skill chips: hover lift + accent tint, and a staggered pop-in when a group scrolls into view */
+.skills-grid .chips li { transition: border-color .25s, color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
+.skills-grid .chips li:not(.is-match):hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--line));
+  box-shadow: 0 6px 14px -8px var(--accent);
+}
+.js .skills-grid .skill-group.reveal.in .chips li {
+  animation: chip-in .45s var(--ease) backwards;
+  animation-delay: calc(var(--d, 0ms) + 260ms + var(--ci, 0) * 55ms);
+}
+@keyframes chip-in { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+.skills-grid .chips li:nth-child(2) { --ci: 1; } .skills-grid .chips li:nth-child(3) { --ci: 2; }
+.skills-grid .chips li:nth-child(4) { --ci: 3; } .skills-grid .chips li:nth-child(5) { --ci: 4; }
+.skills-grid .chips li:nth-child(6) { --ci: 5; } .skills-grid .chips li:nth-child(n+7) { --ci: 6; }
+.motion-off .skills-grid .chips li { animation: none !important; transition: none; }
+.motion-off .skills-grid .chips li:hover { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .skills-grid .chips li { animation: none !important; }
+  .skills-grid .chips li:hover { transform: none !important; }
+}
+
 .proof-key { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 16px; color: var(--muted); font-size: .9rem; }
 .proof-key-dot { width: 7px; height: 7px; margin-top: .6em; border-radius: 50%; flex: none; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
 
