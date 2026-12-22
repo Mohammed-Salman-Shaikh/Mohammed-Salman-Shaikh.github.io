@@ -669,9 +669,15 @@ body.scrolled .topnav {
 .project-title .dash { color: var(--accent-2); }
 .project .chips li { border-color: var(--line); background: transparent; }
 /* Stack chips point to the bullets that use them */
-.js .stack-chips li { cursor: pointer; }
-.stack-chips li:hover, .stack-chips li:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
-.stack-chips li.is-on, .stack-chips li[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+.js .stack-chips li { padding: 0; }
+.stack-chips li > button {
+  padding: 4px 10px; margin: 0; border: 0; border-radius: inherit;
+  font: inherit; line-height: inherit; color: inherit; background: none; cursor: pointer;
+}
+.stack-chips li > button:focus { outline: none; }
+.stack-chips li:hover, .stack-chips li:focus-within { border-color: var(--accent); color: var(--accent); }
+.stack-chips li:has(> button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stack-chips li.is-on, .stack-chips li.is-pinned { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .stack-hint { margin-top: 10px; font-size: .85rem; color: var(--muted); }
 .project .bullets li { transition: opacity .25s var(--ease), transform .25s var(--ease); }
 .project.is-tracing .bullets li { opacity: .4; }

@@ -69,7 +69,7 @@
       if (window.MutationObserver) new MutationObserver(syncBar).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body data-shot="hero">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -668,24 +668,34 @@
           li.classList.toggle('is-used', !!tech && (' ' + li.getAttribute('data-tech') + ' ').indexOf(' ' + tech + ' ') !== -1);
         });
       }
+      /* Each chip stays a list item and gets a real button inside it,
+         so the list is still a list and the control is a native button. */
+      var btns = [];
+      function pin(tech) {
+        pinned = tech;
+        btns.forEach(function (b) {
+          var on = b.getAttribute('data-tech') === pinned;
+          b.setAttribute('aria-pressed', String(on));
+          b.parentNode.classList.toggle('is-pinned', on);
+        });
+        show(pinned);
+      }
       Array.prototype.forEach.call(chips, function (c) {
         var tech = c.getAttribute('data-tech');
-        c.tabIndex = 0;
-        c.setAttribute('role', 'button');
-        c.setAttribute('aria-pressed', 'false');
-        function toggle() {
-          pinned = pinned === tech ? null : tech;
-          Array.prototype.forEach.call(chips, function (o) { o.setAttribute('aria-pressed', String(o.getAttribute('data-tech') === pinned)); });
-          show(pinned);
-        }
-        c.addEventListener('mouseenter', function () { show(tech); });
-        c.addEventListener('mouseleave', function () { show(pinned); });
-        c.addEventListener('focus', function () { show(tech); });
-        c.addEventListener('blur', function () { show(pinned); });
-        c.addEventListener('click', toggle);
-        c.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-          if (e.key === 'Escape') { pinned = null; Array.prototype.forEach.call(chips, function (o) { o.setAttribute('aria-pressed', 'false'); }); show(null); }
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('data-tech', tech);
+        b.setAttribute('aria-pressed', 'false');
+        while (c.firstChild) b.appendChild(c.firstChild);
+        c.appendChild(b);
+        btns.push(b);
+        b.addEventListener('mouseenter', function () { show(tech); });
+        b.addEventListener('mouseleave', function () { show(pinned); });
+        b.addEventListener('focus', function () { show(tech); });
+        b.addEventListener('blur', function () { show(pinned); });
+        b.addEventListener('click', function () { pin(pinned === tech ? null : tech); });
+        b.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') pin(null);
         });
       });
     });
