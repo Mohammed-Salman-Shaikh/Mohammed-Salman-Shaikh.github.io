@@ -54,6 +54,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   a skill group to highlight it.
 - **Quick facts:** a short summary under About where each fact is a link that jumps to the
   matching section or certificate.
+- **Section takeaways:** the small label above each section title sums up what is inside, so the
+  page can be skimmed in a few seconds.
 - **Skill finder:** type into the box above Skills (for example "Spring" or "Azure") to
   highlight matching skills and fade the groups that have none. Press / from anywhere to jump
   to it, Enter moves to the first matching group, and Escape clears it.
