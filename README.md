@@ -76,7 +76,12 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 - **Share a section:** a small link button next to every section title copies a direct
   link to that section, handy for sending someone straight to Experience or Projects.
 - **Footer map:** quick links to every section and to my profiles and Adobe credential.
-- **Print friendly:** printing the page gives a clean, ink-light one-column layout.
+- **Resume (PDF):** a button in the hero and in Contact opens the print dialog with a ready
+  file name. The print layout turns the page into a clean, ink-light two-page resume, so
+  "Save as PDF" gives a CV in one click.
+- **Link previews:** sharing the link on LinkedIn, WhatsApp, Slack or X shows a preview card
+  with my name, role and core facts.
+- **Friendly 404:** a mistyped or old link lands on a page with a way back to every section.
 - **Light and dark themes:** follows your system setting, with a toggle in the top bar.
 - **Accessible motion:** a pause button for all animation, plus a skip link and keyboard
   focus on every skill group.
@@ -88,6 +93,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 | --- | --- |
 | `index.html` | The page itself |
 | `style.css` | All styles, including both themes |
+| `404.html` | Shown by GitHub Pages for any missing URL, with links back to each section |
+| `og-image.jpg` | The 1200x630 preview image shown when the link is shared |
 | `resume.md` | The single source of facts the page is built from |
 | `CONTRIBUTING.md` | The rules every change follows (facts only from resume.md) |
 | `.github/workflows/checks.yml` | GitHub Actions checks for pull requests and branches |
