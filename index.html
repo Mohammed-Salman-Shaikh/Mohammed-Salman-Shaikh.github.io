@@ -1105,11 +1105,16 @@
     }
 
     /* --- Render loop --- */
-    var last = performance.now(), time = 0;
+    var last = performance.now(), time = 0, hiddenFor = 0;
     function frame(now) {
       var dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       requestAnimationFrame(frame);
+      // The graph is faded out behind every section but the hero and the
+      // wide-screen Skills view: once the fade has finished, stop drawing
+      // until it is back, to save battery and main-thread time.
+      if (shotName === 'hero' || (shotName === 'skills' && W >= 1000)) hiddenFor = 0;
+      else if ((hiddenFor += dt) > 1) return;
       if (!motionOn && !dirty) return;
 
       var k = motionOn ? 1 - Math.pow(0.0018, dt) : 1; // smoothing factor
