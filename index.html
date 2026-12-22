@@ -812,6 +812,10 @@
         if (!e.isIntersecting) return;
         var shot = e.target.getAttribute('data-shot');
         setShot(shot);
+        // Back at the top: slide the phone nav row back to its first link
+        if (shot === 'hero' && navRow && navRow.scrollLeft) {
+          navRow.scrollTo({ left: 0, behavior: motionOn && !reduceMQ.matches ? 'smooth' : 'auto' });
+        }
         navLinks.forEach(function (a) {
           var on = a.getAttribute('data-nav') === shot;
           a.classList.toggle('active', on);
