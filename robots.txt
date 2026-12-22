@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohammed-salman-shaikh.github.io/sitemap.xml
