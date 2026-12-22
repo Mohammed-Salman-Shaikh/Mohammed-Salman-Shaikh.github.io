@@ -1082,3 +1082,34 @@ body.scrolled .topnav {
   .footer { background: none; border-top: .75pt solid var(--line); padding: 6pt 0 0; margin-top: 12pt; }
   .footer .link, .footer-grid, .footer::before { display: none; }
 }
+/* Resume (PDF) print layout: a tight, ink-light resume of about two pages.
+   Leaves out what only makes sense on screen or repeats the header. */
+@media print {
+  @page { margin: 12mm 13mm 13mm; }
+  html, body { font-size: 10pt; line-height: 1.38; }
+  .facts, .project-banner, .tenure, .projects-intro, .stack-hint, .section-desc,
+  #contact, .footer, .hero-links .btn-primary svg { display: none !important; }
+  .hero { padding-bottom: 8pt; }
+  .hero-name { font-size: 22pt; }
+  .section { padding-block: 9pt 0; }
+  .section-head { break-after: avoid; margin-bottom: 4pt; }
+  .section-title { font-size: 13pt; }
+  .work-label { display: block; font-size: 8.5pt; }
+  .work-label::after { display: none; }
+  .bullets { gap: 2.5pt; }
+  .bullets li { padding-left: 12pt; }
+  .bullets li::before { width: 5pt; height: 5pt; top: .5em; }
+  /* No clipping on paper: screen cards use overflow hidden for their hover effects */
+  .panel, .project, .work-group, .edu, .cert { overflow: visible !important; }
+  .hero-headline { max-width: none; }
+  .work-groups { display: grid; gap: 5pt; }
+  .work-group + .work-group { margin-top: 0; }
+  .project-grid { display: block; }
+  .project { break-inside: auto; }
+  .project-top { break-after: avoid; }
+  .project + .project { margin-top: 10pt; }
+  .project-top, .panel-head { margin-bottom: 3pt; }
+  .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 5pt 14pt; }
+  .cert-grid { grid-template-columns: repeat(3, 1fr); }
+  .cert, .edu { break-inside: avoid; }
+}
