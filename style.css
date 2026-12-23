@@ -1113,10 +1113,3 @@ body.scrolled .topnav {
   .cert-grid { grid-template-columns: repeat(3, 1fr); }
   .cert, .edu { break-inside: avoid; }
 }
-
-/* 404 page (404.html): GitHub Pages shows it for any missing URL */
-.not-found { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; }
-.not-found .brand { display: flex; width: fit-content; margin-bottom: 2.5rem; }
-.not-found-code { margin-bottom: .6rem; }
-.not-found-text { max-width: 52ch; margin: 1rem 0 1.6rem; color: var(--muted); font-size: 1.05rem; }
-.not-found-links { display: flex; flex-wrap: wrap; gap: 10px; }
