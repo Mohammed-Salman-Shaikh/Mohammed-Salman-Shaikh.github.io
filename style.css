@@ -153,6 +153,14 @@ header, main, footer { position: relative; z-index: 1; }
   pointer-events: none;
 }
 
+/* ---------- New Year snow (drawn above content, never blocks clicks) ---------- */
+#snow {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh;
+  z-index: 65;
+  pointer-events: none;
+}
+
 /* ---------- Scroll progress ---------- */
 .scroll-progress {
   position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 60;
@@ -233,6 +241,10 @@ body.scrolled .topnav {
   :root:not([data-theme="light"]) .i-sun { display: none; }
   :root:not([data-theme="light"]) .i-moon { display: block; }
 }
+.icon-btn[hidden] { display: none; }
+#snow-toggle svg { fill: none; }
+#snow-toggle[aria-pressed="false"] { color: var(--muted, currentColor); opacity: .55; }
+.motion-off #snow-toggle { opacity: .55; }
 .motion-off .i-pause { display: none; }
 .motion-off .i-play { display: block; }
 
@@ -1028,7 +1040,7 @@ body.scrolled .topnav {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 
   /* Screen-only chrome */
-  #scene, #sparks, .scroll-progress, .topnav, .to-top, .skip-link, .hero-foot, .hero-eyebrow,
+  #scene, #sparks, #snow, .scroll-progress, .topnav, .to-top, .skip-link, .hero-foot, .hero-eyebrow,
   .section-hint, .skills-viewport, .js-only, .contact-links, .caret { display: none !important; }
 
   /* Everything visible, nothing waiting for a scroll reveal */
