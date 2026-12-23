@@ -76,7 +76,9 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 - **Share a section:** a small link button next to every section title copies a direct
   link to that section, handy for sending someone straight to Experience or Projects.
 - **Footer map:** quick links to every section and to my profiles and Adobe credential.
-- **Print friendly:** printing the page gives a clean, ink-light one-column layout.
+- **Resume (PDF):** a button in the hero and in Contact opens the print dialog with a ready
+  file name. The print layout turns the page into a clean, ink-light two-page resume, so
+  "Save as PDF" gives a CV in one click.
 - **Light and dark themes:** follows your system setting, with a toggle in the top bar.
 - **Accessible motion:** a pause button for all animation, plus a skip link and keyboard
   focus on every skill group.
