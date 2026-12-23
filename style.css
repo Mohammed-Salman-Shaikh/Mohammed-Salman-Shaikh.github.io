@@ -380,6 +380,10 @@ body.scrolled .topnav {
 
 /* ---------- Sections ---------- */
 .section { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+/* Menu jumps and #links stop with the section label just below the fixed top bar.
+   The bar has two rows (99px) under 900px wide and one row (77px) above. */
+.section { scroll-margin-top: 72px; }
+@media (min-width: 900px) { .section { scroll-margin-top: 36px; } }
 .section-head { margin-bottom: clamp(1.8rem, 4vw, 2.8rem); }
 .section-title {
   margin-top: 10px;
