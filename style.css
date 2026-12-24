@@ -695,6 +695,22 @@ body.scrolled .topnav {
 .stack-chips li:has(> button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stack-chips li.is-on, .stack-chips li.is-pinned { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
 .stack-hint { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+/* ChatIQ layers: what each part of the app does, lit by the stack chips */
+.layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+.layer {
+  display: flex; flex-direction: column; gap: 3px; padding: 10px 12px;
+  border: 1px solid var(--line); border-top: 2px solid var(--accent-2); border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-2) 5%, transparent);
+  transition: opacity .25s var(--ease), border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.layer-label { font: 600 .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
+.layer-tech { font-weight: 650; font-size: .95rem; line-height: 1.35; }
+.layer-note { font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.project.is-tracing .layer { opacity: .4; }
+.project.is-tracing .layer.is-used { opacity: 1; border-color: var(--accent); background: var(--glow); }
+.project.is-tracing .layer.is-used .layer-label { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .layer { transition: none; } }
+.motion-off .layer { transition: none; }
 .project .bullets li { transition: opacity .25s var(--ease), transform .25s var(--ease); }
 .project.is-tracing .bullets li { opacity: .4; }
 .project.is-tracing .bullets li.is-used { opacity: 1; transform: translateX(4px); }
@@ -1103,7 +1119,7 @@ body.scrolled .topnav {
 @media print {
   @page { margin: 12mm 13mm 13mm; }
   html, body { font-size: 10pt; line-height: 1.38; }
-  .facts, .project-banner, .tenure, .projects-intro, .stack-hint, .section-desc,
+  .facts, .project-banner, .tenure, .projects-intro, .stack-hint, .layers, .section-desc,
   #contact, .footer, .hero-links .btn-primary svg { display: none !important; }
   .hero { padding-bottom: 8pt; }
   .hero-name { font-size: 22pt; }
