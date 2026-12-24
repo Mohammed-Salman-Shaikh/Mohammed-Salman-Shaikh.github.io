@@ -1104,7 +1104,7 @@ body.scrolled .topnav {
   @page { margin: 12mm 13mm 13mm; }
   html, body { font-size: 10pt; line-height: 1.38; }
   .facts, .project-banner, .tenure, .projects-intro, .stack-hint, .section-desc,
-  #contact, .footer, .hero-links .btn-primary svg { display: none !important; }
+  #contact, .footer, .hero-links .btn-primary svg, .hero-links a[download] { display: none !important; }
   .hero { padding-bottom: 8pt; }
   .hero-name { font-size: 22pt; }
   .section { padding-block: 9pt 0; }
