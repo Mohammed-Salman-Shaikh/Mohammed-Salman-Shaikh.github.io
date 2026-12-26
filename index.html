@@ -76,7 +76,7 @@
       if (window.MutationObserver) new MutationObserver(syncBar).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body data-shot="hero">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -291,6 +291,16 @@
           <div class="skill-filter-row">
             <input type="search" id="skill-search" class="skill-filter-input" placeholder="e.g. Spring, AEM, Azure" autocomplete="off" spellcheck="false" aria-describedby="skill-count">
             <p id="skill-count" class="skill-count" aria-live="polite"></p>
+          </div>
+          <div class="skill-picks" role="group" aria-label="Popular skill searches">
+            <span class="skill-picks-label" aria-hidden="true">Try</span>
+            <button type="button" class="skill-pick" aria-pressed="false">Spring</button>
+            <button type="button" class="skill-pick" aria-pressed="false">RESTful</button>
+            <button type="button" class="skill-pick" aria-pressed="false">Microservices</button>
+            <button type="button" class="skill-pick" aria-pressed="false">SQL</button>
+            <button type="button" class="skill-pick" aria-pressed="false">AEM</button>
+            <button type="button" class="skill-pick" aria-pressed="false">Azure</button>
+            <button type="button" class="skill-pick" aria-pressed="false">JUnit</button>
           </div>
         </div>
         <p class="proof-key reveal"><span class="proof-key-dot" aria-hidden="true"></span>A dot marks a skill backed by work, a project or a certificate on this page.</p>
@@ -607,6 +617,7 @@
     var skillCount = document.getElementById('skill-count');
     var skillGroups = document.querySelectorAll('.skill-group');
     var skillTotal = document.querySelectorAll('.skill-group .chips li').length;
+    var skillPicks = document.querySelectorAll('.skill-pick');
     function filterSkills() {
       var q = skillInput.value.trim().toLowerCase(), hits = 0, groupsHit = 0;
       Array.prototype.forEach.call(skillGroups, function (g) {
@@ -623,7 +634,18 @@
       skillCount.textContent = q === '' ? skillTotal + ' skills in ' + skillGroups.length + ' groups'
         : hits === 0 ? 'No match for "' + skillInput.value.trim() + '"'
         : hits + (hits === 1 ? ' skill' : ' skills') + ' in ' + groupsHit + (groupsHit === 1 ? ' group' : ' groups');
+      Array.prototype.forEach.call(skillPicks, function (b) {
+        b.setAttribute('aria-pressed', String(b.textContent.toLowerCase() === q));
+      });
     }
+    /* Quick picks: one tap runs that search, a second tap clears it. Sending an
+       input event keeps the results and the shareable link in step with typing. */
+    Array.prototype.forEach.call(skillPicks, function (b) {
+      b.addEventListener('click', function () {
+        skillInput.value = b.getAttribute('aria-pressed') === 'true' ? '' : b.textContent;
+        skillInput.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
     skillInput.addEventListener('input', filterSkills);
     skillInput.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && skillInput.value) { e.preventDefault(); skillInput.value = ''; filterSkills(); }

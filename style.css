@@ -798,6 +798,21 @@ body.scrolled .topnav {
 .skill-filter-input::placeholder { color: var(--muted); opacity: .8; }
 .skill-filter-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .skill-count { margin: 0; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+/* Quick picks: one-tap searches under the skill finder */
+.skill-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.skill-picks-label { margin-right: 2px; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.skill-pick {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink);
+  background: var(--surface); border: 1px dashed var(--line-strong);
+  transition: color .2s, background-color .2s, border-color .2s, transform .2s var(--ease);
+}
+.skill-pick:hover { border-color: var(--accent); background: var(--glow); }
+.skill-pick:active { transform: scale(.96); }
+.skill-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skill-pick[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); }
+.motion-off .skill-pick { transition: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { .skill-pick { transition: none; transform: none !important; } }
 /* !important: beats the scroll-reveal and paused-motion opacity rules */
 .skills-grid .skill-group.is-dim { opacity: .35 !important; }
 .chips li.is-match { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
