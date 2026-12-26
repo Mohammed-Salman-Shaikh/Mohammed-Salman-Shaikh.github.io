@@ -59,6 +59,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 - **Skill finder:** type into the box above Skills (for example "Spring" or "Azure") to
   highlight matching skills and fade the groups that have none. Press / from anywhere to jump
   to it, Enter moves to the first matching group, and Escape clears it.
+- **Quick picks:** one-tap searches under the skill finder (Spring, SQL, AEM, Azure and more),
+  handy on a phone. Tap the same one again to clear it.
 - **Click sparks:** a small burst of sparks wherever you click or tap, drawn on its own
   canvas only while it plays. Turned off by the pause button and by reduced-motion settings.
 - **Project stack chips:** hover, focus or tap a tool in a project card to highlight the
