@@ -373,17 +373,6 @@ body.scrolled .topnav {
 }
 @media (max-width: 480px) { .hud { font-size: .68rem; max-width: 62vw; } }
 .hud-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
-.scroll-cue {
-  display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--muted); text-decoration: none;
-}
-.scroll-line { position: relative; width: 1px; height: 46px; background: var(--line-strong); overflow: hidden; }
-.scroll-line::after {
-  content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%;
-  background: var(--accent); animation: drip 1.8s var(--ease) infinite;
-}
-@keyframes drip { to { top: 100%; } }
 
 @media (min-width: 900px) {
   .hero-inner { max-width: 1120px; }
@@ -1038,7 +1027,7 @@ body.scrolled .topnav {
 .motion-off .hero-name .ch,
 .motion-off .hero-headline, .motion-off .hero-links, .motion-off .hero-eyebrow, .motion-off .hero-foot { animation: none !important; }
 .motion-off .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-.motion-off .caret, .motion-off .pulse, .motion-off .scroll-line::after, .motion-off .btn-copy.is-copied .i-check,
+.motion-off .caret, .motion-off .pulse, .motion-off .btn-copy.is-copied .i-check,
 .motion-off .tenure::before { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
