@@ -12,6 +12,8 @@ so index.html stays in the root of the repo.
 - resume.md: the only source of facts about me. Read it before every change.
 - index.html: the page (semantic HTML: header, main, section, footer)
 - style.css: all the styles
+- Mohammed-Salman-Shaikh-Resume.pdf: the resume the Resume (PDF) buttons
+  download. It never shows a phone number or home address.
 - No other files unless there is a clear reason for them.
 
 ## Content rules
