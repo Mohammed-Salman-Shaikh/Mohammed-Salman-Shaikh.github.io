@@ -459,6 +459,18 @@ body.scrolled .topnav {
 }
 @media (min-width: 560px) { .facts { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 860px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+/* Laptops: the summary and the quick facts sit side by side, so About fills the
+   same width as the other sections and both can be read without scrolling */
+@media screen and (min-width: 1024px) {
+  .about-panel {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center; gap: 2rem; max-width: none;
+  }
+  .about-panel .facts {
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0; padding: 0 0 0 2rem; border-top: 0; border-left: 1px dashed var(--line-strong);
+  }
+}
 .fact {
   min-width: 0; padding: 12px 14px; border-radius: 12px;
   border: 1px solid var(--line); border-left: 3px solid var(--accent);
