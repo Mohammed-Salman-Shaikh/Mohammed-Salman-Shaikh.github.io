@@ -611,6 +611,15 @@ body.scrolled .topnav {
 /* Experience bullets grouped by theme, so recruiters can scan by area */
 .work-groups { display: grid; gap: 1.4rem; }
 @media (min-width: 900px) { .work-groups { grid-template-columns: repeat(2, 1fr); gap: 1.6rem 2rem; } }
+/* Wide screens: each column stacks on its own, so a short card (Features delivered,
+   Quality & testing) is not stretched to match the taller card beside it */
+@media screen and (min-width: 900px) {
+  .work-groups { grid-template-rows: auto auto auto; gap: 1.1rem 1.4rem; }
+  .work-group:nth-child(1) { grid-area: 1 / 1 / span 2; }
+  .work-group:nth-child(2) { grid-area: 1 / 2; }
+  .work-group:nth-child(3) { grid-area: 3 / 1; }
+  .work-group:nth-child(4) { grid-area: 2 / 2 / span 2; }
+}
 .work-label {
   display: flex; align-items: center; gap: 10px; margin-bottom: .7rem;
   font-family: var(--mono); font-size: .78rem; font-weight: 700;
@@ -734,6 +743,8 @@ body.scrolled .topnav {
 /* Skills */
 .skills-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+/* A lone last group fills its row instead of leaving a hole beside it */
+@media screen and (min-width: 640px) { .skills-grid > .skill-group:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 1000px) {
   /* leave the right side open so the 3D cluster shows beside the cards */
   .skills-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start; }
