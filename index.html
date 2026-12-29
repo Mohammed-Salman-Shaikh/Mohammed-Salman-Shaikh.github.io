@@ -76,7 +76,7 @@
       if (window.MutationObserver) new MutationObserver(syncBar).observe(d, { attributes: true, attributeFilter: ['data-theme'] });
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body data-shot="hero">
   <a class="skip-link" href="#about">Skip to content</a>
@@ -314,7 +314,7 @@
         <div class="skills-grid">
           <div class="skill-group reveal" tabindex="0">
             <h3 class="skill-heading">Languages</h3>
-            <ul class="chips"><li data-used="work-spring work-micro project-scylla cert-java">Java</li><li>JavaScript</li><li>Groovy</li></ul>
+            <ul class="chips"><li id="skill-java" data-used="work-spring work-micro project-scylla cert-java">Java</li><li>JavaScript</li><li>Groovy</li></ul>
           </div>
           <div class="skill-group reveal" tabindex="0">
             <h3 class="skill-heading">Backend &amp; Frameworks</h3>
@@ -322,7 +322,7 @@
           </div>
           <div class="skill-group reveal" tabindex="0">
             <h3 class="skill-heading">Adobe Experience Manager</h3>
-            <ul class="chips"><li data-used="cert-aem">AEM 6.5</li><li data-used="work-rest">OSGi</li><li data-used="work-rest">Sling Servlets</li><li>JCR</li></ul>
+            <ul class="chips"><li id="skill-aem" data-used="cert-aem">AEM 6.5</li><li data-used="work-rest">OSGi</li><li data-used="work-rest">Sling Servlets</li><li>JCR</li></ul>
           </div>
           <div class="skill-group reveal" tabindex="0">
             <h3 class="skill-heading">Databases</h3>
@@ -330,7 +330,7 @@
           </div>
           <div class="skill-group reveal" tabindex="0">
             <h3 class="skill-heading">Cloud &amp; CI/CD</h3>
-            <ul class="chips"><li data-used="work-azure">Microsoft Azure</li><li data-used="cert-aws">AWS</li><li data-used="work-azure">Jenkins</li><li data-used="work-azure">CI/CD Pipelines</li></ul>
+            <ul class="chips"><li data-used="work-azure">Microsoft Azure</li><li id="skill-aws" data-used="cert-aws">AWS</li><li data-used="work-azure">Jenkins</li><li data-used="work-azure">CI/CD Pipelines</li></ul>
           </div>
           <div class="skill-group reveal" tabindex="0">
             <h3 class="skill-heading">Build &amp; Version Control</h3>
@@ -392,18 +392,21 @@
             </span>
             <h4 class="cert-title">Adobe Certified Professional: Adobe Experience Manager (AEM)</h4>
             <a href="https://certification.adobe.com/credential/verify/1ea7d9d0-df6f-11ef-9883-42010a40002a" target="_blank" rel="noopener noreferrer" class="link">Verify credential <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <p class="cert-skill">Matching skill <a href="#skill-aem" class="cert-skill-link">AEM 6.5 <span aria-hidden="true">&#8593;</span></a></p>
           </article>
           <article class="panel cert reveal" id="cert-aws" data-proof="AWS Certified Cloud Practitioner" data-proof-kind="Certified">
             <span class="cert-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 21.5l-2.6-1.9-3.2.1-1-3L2.6 14.8l1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path class="tick" d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>
             </span>
             <h4 class="cert-title">AWS Certified Cloud Practitioner</h4>
+            <p class="cert-skill">Matching skill <a href="#skill-aws" class="cert-skill-link">AWS <span aria-hidden="true">&#8593;</span></a></p>
           </article>
           <article class="panel cert reveal" id="cert-java" data-proof="Java Certification" data-proof-kind="Certified">
             <span class="cert-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 21.5l-2.6-1.9-3.2.1-1-3L2.6 14.8l1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path class="tick" d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>
             </span>
             <h4 class="cert-title">Java Certification</h4>
+            <p class="cert-skill">Matching skill <a href="#skill-java" class="cert-skill-link">Java <span aria-hidden="true">&#8593;</span></a></p>
           </article>
         </div>
       </div>
