@@ -894,6 +894,24 @@ body.scrolled .topnav {
 .cert-badge .tick { stroke: var(--accent-2); stroke-width: 2; stroke-linecap: round; }
 .cert-title { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
 .cert .link { margin-top: auto; align-self: flex-start; }
+/* Each certificate links up to its matching skill chip, and that chip gets a ring */
+.cert-skill {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: auto 0 0;
+  padding-top: 12px; border-top: 1px dashed var(--line-strong); color: var(--muted); font-size: .85rem;
+}
+.cert .link + .cert-skill { margin-top: 0; }
+.cert-skill-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 12px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  color: var(--ink); font-size: .9rem; font-weight: 600; text-decoration: none;
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.cert-skill-link span { color: var(--accent); transition: translate .2s var(--ease); }
+.cert-skill-link:hover, .cert-skill-link:focus-visible { border-color: var(--accent); color: var(--accent); }
+.cert-skill-link:hover span, .cert-skill-link:focus-visible span { translate: 0 -2px; }
+.motion-off .cert-skill-link span { translate: none; }
+@media (prefers-reduced-motion: reduce) { .cert-skill-link, .cert-skill-link span { transition: none; } .cert-skill-link span { translate: none !important; } }
+.skills-grid .chips li:target { scroll-margin-top: 40vh; outline: 2px solid var(--accent-2); outline-offset: 3px; }
 .panel-head:last-child { margin-bottom: 0; }
 .edu-main { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
 .edu-badge { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-strong); }
@@ -1146,7 +1164,7 @@ body.scrolled .topnav {
 @media print {
   @page { margin: 12mm 13mm 13mm; }
   html, body { font-size: 10pt; line-height: 1.38; }
-  .facts, .project-banner, .tenure, .projects-intro, .stack-hint, .layers, .section-desc,
+  .facts, .project-banner, .tenure, .projects-intro, .stack-hint, .layers, .section-desc, .cert-skill,
   #contact, .footer, .hero-links .btn-primary svg { display: none !important; }
   .hero { padding-bottom: 8pt; }
   .hero-name { font-size: 22pt; }

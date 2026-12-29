@@ -71,6 +71,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   that shows each skill, with a link straight to it.
 - **Proof dots:** skills with a small dot are the ones backed by work, a project or a
   certificate on the page, so the proven skills stand out at a glance.
+- **Certificate to skill:** each certificate card links up to its matching skill and puts a
+  ring around it, so the two are easy to match.
 - **Copy email and time in role:** a one-click copy button in Contact, and a live
   "time in role" count next to the Capgemini dates.
 - **Save contact card:** one click in Contact downloads a contact card (.vcf) with my name,
@@ -80,9 +82,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
 - **Share a section:** a small link button next to every section title copies a direct
   link to that section, handy for sending someone straight to Experience or Projects.
 - **Footer map:** quick links to every section and to my profiles and Adobe credential.
-- **Resume (PDF):** a button in the hero and in Contact opens the print dialog with a ready
-  file name. The print layout turns the page into a clean, ink-light two-page resume, so
-  "Save as PDF" gives a CV in one click.
+- **Resume (PDF):** a button in the hero and in Contact downloads my resume in one click.
+  Printing the page works too: the print layout turns it into a clean, ink-light resume.
 - **Light and dark themes:** follows your system setting, with a toggle in the top bar.
 - **Accessible motion:** a pause button for all animation, plus a skip link and keyboard
   focus on every skill group.
