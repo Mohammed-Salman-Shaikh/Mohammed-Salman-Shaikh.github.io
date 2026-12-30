@@ -608,6 +608,39 @@ body.scrolled .topnav {
 @media (prefers-reduced-motion: reduce) { .bullets li::before { transition: none; } }
 .motion-off .bullets li::before { transition: none; }
 
+/* Merged fixes: the problem before and what happens now, side by side with their labels */
+.fixes { gap: 10px; }
+.bullets .fix {
+  display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface-strong);
+  transition: border-color .25s var(--ease);
+}
+.bullets .fix::before { display: none; }
+.fix:hover, .fix:focus-within { border-color: var(--accent-2); }
+.fix-row { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.fix-row:not(.fix-now) { color: var(--muted); }
+.fix-label {
+  padding: 2px 0; border-radius: 6px; text-align: center;
+  font: 700 .72rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); border: 1px dashed var(--line-strong);
+}
+.fix-now .fix-label { color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); }
+.fix .pr-badge { justify-self: start; margin-left: calc(4.2rem + 10px); }
+@media (max-width: 480px) {
+  .fix-row { grid-template-columns: 1fr; gap: 4px; }
+  .fix-label { justify-self: start; padding-inline: 8px; }
+  .fix .pr-badge { margin-left: 0; }
+}
+.motion-off .fix { transition: none; }
+@media (prefers-reduced-motion: reduce) { .fix { transition: none; } }
+@media print {
+  .bullets .fix { display: block; padding: 0; border: 0; background: none; }
+  .fixes { gap: 2.5pt; }
+  .fix-row, .fix-row:not(.fix-now) { display: inline; color: #111111; }
+  .fix-label, .fix-now .fix-label { display: inline; padding: 0; border: 0; background: none; color: #111111; }
+  .fix .pr-badge { margin-left: 0; }
+}
+
 /* Experience bullets grouped by theme, so recruiters can scan by area */
 .work-groups { display: grid; gap: 1.4rem; }
 @media (min-width: 900px) { .work-groups { grid-template-columns: repeat(2, 1fr); gap: 1.6rem 2rem; } }
