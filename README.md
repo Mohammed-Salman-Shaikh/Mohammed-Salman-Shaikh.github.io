@@ -65,6 +65,8 @@ No framework, no build step and no external libraries. It is hosted on GitHub Pa
   canvas only while it plays. Turned off by the pause button and by reduced-motion settings.
 - **Project stack chips:** hover, focus or tap a tool in a project card to highlight the
   points that use it.
+- **Before and now:** each merged ScyllaDB fix is shown as the problem before and what happens now,
+  with a link to the pull request.
 - **ChatIQ at a glance:** four small tiles (interface, server, database, AI) show what each
   part of the app does, and light up together with the stack chips.
 - **Where I used it:** pick a skill group to see the work, project or certificate on the page
